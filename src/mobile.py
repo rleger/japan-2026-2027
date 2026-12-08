@@ -540,7 +540,7 @@ def render_tools():
 <div class="lbl">Palette</div><div class="opts" id="themeOpts"><label><input type="radio" name="theme" value="ardoise"><i class="sw2" style="background:#4338ca"></i>Ardoise</label><label><input type="radio" name="theme" value="encre"><i class="sw2" style="background:#18181b"></i>Encre</label><label><input type="radio" name="theme" value="sable"><i class="sw2" style="background:#1e3a5f"></i>Sable</label></div>
 <p class="note">Ardoise : gris froids et bleu indigo. Encre : noir et blanc, rouge pour les alertes. Sable : gris chauds, bleu nuit et vermillon.</p>
 <div class="lbl">Densité</div><div class="opts" id="densOpts"><label><input type="radio" name="dens" value="confort">Confort</label><label><input type="radio" name="dens" value="compact">Compact</label></div>
-<label class="sw"><input type="checkbox" id="bigText"> Grand texte (pour Claudie)</label><label class="sw">Code Papiers (4 chiffres, vide = aucun) <input type="password" inputmode="numeric" maxlength="4" id="pinSet" placeholder="····"></label><p class="note">Le code masque seulement l'affichage ; ce n'est pas un chiffrement.</p></details>
+<label class="sw"><input type="checkbox" id="bigText"> Grand texte</label><label class="sw">Code Papiers (4 chiffres, vide = aucun) <input type="password" inputmode="numeric" maxlength="4" id="pinSet" placeholder="····"></label><p class="note">Le code masque seulement l'affichage ; ce n'est pas un chiffrement.</p></details>
 </div>'''
 
 def render_where():
