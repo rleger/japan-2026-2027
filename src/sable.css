@@ -32,9 +32,9 @@
 § .zstamp{display:flex;position:absolute;left:var(--gut);top:-28px;background:#fff;padding:var(--s3) var(--s2);writing-mode:vertical-rl;font-family:var(--jp);font-size:28px;line-height:1;letter-spacing:.18em;color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 
 /* chapitres : le kanji en cartouche posé sur la photo */
-§ .hero .kj{left:var(--gut);right:auto;top:auto;bottom:-24px;background:#fff;color:var(--ink);text-shadow:none;box-shadow:0 0 0 1px var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;font-size:28px;padding:var(--s3) var(--s2)}
+§ .hero .kj{left:var(--gut);right:auto;top:var(--gut);bottom:auto;background:#fff;color:var(--ink);text-shadow:none;box-shadow:0 0 0 1px var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;font-size:28px;padding:var(--s3) var(--s2)}
 § .hero.nophoto{min-height:0;padding-top:var(--s10);background:none} § .hero.nophoto .kj{position:static;display:inline-block;margin:0 var(--gut);opacity:1}
-§ .hero .htx{padding-top:var(--s10);border-bottom:0}
+§ .hero .htx{padding-top:var(--s6);border-bottom:0}
 § .hero img{height:280px}
 
 /* sommaire et adresses : noms en capitales espacées */

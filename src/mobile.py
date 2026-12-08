@@ -537,9 +537,6 @@ def render_tools():
 <details class="sub tool"><summary>{shi("morning")}Chaque matin <small id="moDate"></small></summary><p class="note">La liste se remet à zéro chaque jour.</p>{morning}</details>
 <details class="sub tool" id="t-journal"><summary>{shi("journal")}Carnet de route</summary><p class="note">Quelques lignes, une photo, la dépense du jour. Tout reste sur le téléphone ; exporter en fin de voyage.</p><div class="jtotal" id="jTotal"></div>{journal}<div class="links"><button class="pill" id="expJson">Exporter JSON</button><button class="pill" id="expTxt">Exporter texte</button></div></details>
 <details class="sub tool"><summary>{shi("settings")}Réglages</summary>
-<div class="lbl">Palette</div><div class="opts" id="themeOpts"><label><input type="radio" name="theme" value="ardoise"><i class="sw2" style="background:#4338ca"></i>Ardoise</label><label><input type="radio" name="theme" value="encre"><i class="sw2" style="background:#18181b"></i>Encre</label><label><input type="radio" name="theme" value="sable"><i class="sw2" style="background:#1e3a5f"></i>Sable</label><label><input type="radio" name="theme" value="zen"><i class="sw2" style="background:#fff;border-color:#111"></i>Zen</label></div>
-<p class="note">Ardoise : gris froids et bleu indigo. Encre : noir et blanc, rouge pour les alertes. Sable : gris chauds, bleu nuit et vermillon. Zen : noir et blanc, filets fins, le rouge seul pour ce qui compte.</p>
-<div class="lbl">Densité</div><div class="opts" id="densOpts"><label><input type="radio" name="dens" value="confort">Confort</label><label><input type="radio" name="dens" value="compact">Compact</label></div>
 <label class="sw"><input type="checkbox" id="bigText"> Grand texte</label><label class="sw">Code Papiers (4 chiffres, vide = aucun) <input type="password" inputmode="numeric" maxlength="4" id="pinSet" placeholder="····"></label><p class="note">Le code masque seulement l'affichage ; ce n'est pas un chiffrement.</p></details>
 </div>'''
 
@@ -598,7 +595,6 @@ lodgings = "".join(render_lodging(ch) for ch in CHAPTERS)
 toc = "".join(f'<a class="tocl t-{ch["theme"]}" href="#voyage" data-target="ch-{ch["key"]}"><span class="kj">{ch["kanji"]}</span><div><b>{esc(ch["title"])}</b><small>{esc(ch["subtitle"])}</small></div>{ico("chev","chev")}</a>' for ch in CHAPTERS)
 
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "theme.css"), encoding="utf-8").read()
-CSS += "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "zen.css"), encoding="utf-8").read().replace("§", 'html[data-theme="zen"]')
 CSS += "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sable.css"), encoding="utf-8").read().replace("§", 'html[data-theme="sable"]')
 
 JS = r'''
@@ -698,12 +694,6 @@ $$('[data-copy]').forEach(el=>el.addEventListener('click',()=>{ navigator.clipbo
 // partager
 $$('[data-share-title]').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); const d={title:b.dataset.shareTitle,text:b.dataset.shareTitle+' · '+b.dataset.shareText,url:b.dataset.shareUrl}; if(navigator.share){ navigator.share(d).catch(()=>{}); } else if(navigator.clipboard){ navigator.clipboard.writeText(d.text+' '+d.url); toast('Copié'); } }));
 // grand texte
-const applyTheme=()=>{ const t=LS.get('jp7.theme','sable'), d=LS.get('jp7.dens','confort'); const h=document.documentElement; if(t==='ardoise') h.removeAttribute('data-theme'); else h.setAttribute('data-theme',t); if(d==='confort') h.removeAttribute('data-density'); else h.setAttribute('data-density',d); const m=document.querySelector('meta[name=theme-color]'); if(m) m.content=getComputedStyle(h).getPropertyValue('--bg').trim()||'#f8fafc'; };
-$$('#themeOpts input').forEach(r=>{ r.checked=(r.value===LS.get('jp7.theme','sable')); r.addEventListener('change',()=>{ LS.set('jp7.theme',r.value); applyTheme(); toast('Palette '+r.value); }); });
-$$('#densOpts input').forEach(r=>{ r.checked=(r.value===LS.get('jp7.dens','confort')); r.addEventListener('change',()=>{ LS.set('jp7.dens',r.value); applyTheme(); }); });
-applyTheme();
-const fabSync=()=>{ const t=LS.get('jp7.theme','sable'); $$('#themeFab button').forEach(b=>b.classList.toggle('on',b.dataset.t===t)); };
-$$('#themeFab button').forEach(b=>b.addEventListener('click',()=>{ LS.set('jp7.theme',b.dataset.t); $$('#themeOpts input').forEach(r=>r.checked=(r.value===b.dataset.t)); applyTheme(); fabSync(); })); fabSync();
 const big=$('#bigText'); if(big){ big.checked=!!LS.get('jp7.big',false); document.documentElement.classList.toggle('big',big.checked); big.addEventListener('change',()=>{ LS.set('jp7.big',big.checked); document.documentElement.classList.toggle('big',big.checked); }); }
 // convertisseur
 const rate=$('#cvRate'), cvY=$('#cvY'), cvE=$('#cvE');
@@ -802,10 +792,10 @@ def build():
     def wf(n):
         with open(os.path.join(FONTS, n), "rb") as f: return "data:font/woff2;base64," + base64.b64encode(f.read()).decode()
     with open(DM.base_jpeg(), "rb") as f: daymap = "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
-    css = CSS.replace("DAYMAP_RATIO", f"{DM.PX}/{DM.H}").replace("DAYMAP", daymap).replace("INTER400", wf("inter-latin-400-normal.woff2")).replace("INTER500", wf("inter-latin-500-normal.woff2")).replace("INTER600", wf("inter-latin-600-normal.woff2")).replace("JOS300L", wf("josefin-sans-latin-300-normal.woff2")).replace("JOS300X", wf("josefin-sans-latin-ext-300-normal.woff2")).replace("JOS400L", wf("josefin-sans-latin-400-normal.woff2")).replace("JOS400X", wf("josefin-sans-latin-ext-400-normal.woff2")).replace("JOS600L", wf("josefin-sans-latin-600-normal.woff2")).replace("JOS600X", wf("josefin-sans-latin-ext-600-normal.woff2"))
-    doc = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f8fafc"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Japon"><link rel="apple-touch-icon" href="{{ICON180}}"><link rel="icon" href="{{ICON192}}"><link rel="manifest" href="{{MANIFEST}}">
-<script>(function(){{try{{var q=new URLSearchParams(location.search),h=document.documentElement,t=q.get('theme'),d=q.get('dens');if(t){{localStorage.setItem('jp7.theme',JSON.stringify(t))}}if(d){{localStorage.setItem('jp7.dens',JSON.stringify(d))}}t=JSON.parse(localStorage.getItem('jp7.theme')||'"sable"');d=JSON.parse(localStorage.getItem('jp7.dens')||'"confort"');if(t&&t!=='ardoise')h.setAttribute('data-theme',t);if(d&&d!=='confort')h.setAttribute('data-density',d);if(JSON.parse(localStorage.getItem('jp7.big')||'false'))h.classList.add('big')}}catch(e){{}}}})()</script>
+    css = CSS.replace("DAYMAP_RATIO", f"{DM.PX}/{DM.H}").replace("DAYMAP", daymap).replace("INTER400", wf("inter-latin-400-normal.woff2")).replace("INTER500", wf("inter-latin-500-normal.woff2")).replace("INTER600", wf("inter-latin-600-normal.woff2"))
+    doc = f'''<!doctype html><html lang="fr" data-theme="sable"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#fafaf9"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Japon"><link rel="apple-touch-icon" href="{{ICON180}}"><link rel="icon" href="{{ICON192}}"><link rel="manifest" href="{{MANIFEST}}">
+<script>(function(){{try{{if(JSON.parse(localStorage.getItem('jp7.big')||'false'))document.documentElement.classList.add('big')}}catch(e){{}}}})()</script>
 <title>Japon en hiver · {'guide Allibert' if MODE == 'allibert' else 'carnet v7'}</title><style>{css}</style></head><body>
 <header class="top"><span class="kj">冬</span><div class="brand"><b>Japon en hiver</b><small>26 déc. → 11 janv. 2027</small></div><div class="jst" id="jst"><b>--:--</b><span>heure du Japon</span></div><button id="dnBtn" aria-label="Les jours du voyage">{ico("days")}</button><button id="cvBtn" aria-label="Convertisseur yens euros">{ico("yen")}</button><button id="refreshBtn" aria-label="Recharger la dernière version">{ico("refresh")}</button><button id="searchBtn" aria-label="Rechercher">{ico("search")}</button></header>
 <div class="search hidden" id="search"><div class="row"><input id="q" type="search" placeholder="Rechercher dans le carnet…" autocomplete="off"><button id="closeSearch" aria-label="Fermer">{ico("close")}</button></div></div>
@@ -828,7 +818,6 @@ def build():
 <div class="cvbig" id="cvBig"></div>
 <p class="note">Taux de la Banque centrale européenne quand le réseau est là (mis à jour une fois par jour), sinon le dernier taux connu. Modifiable dans Outils.</p></div></div>
 {render_daynav()}
-<div id="themeFab" aria-label="Palette (essai)"><button data-t="ardoise">A</button><button data-t="encre">B</button><button data-t="sable">C</button><button data-t="zen">Zen</button></div>
 <div id="toast"></div>
 <div id="lb"><button id="lbClose" aria-label="Fermer">{ico("close")}</button><img alt=""><div class="hint">Faites défiler pour explorer la carte</div></div>
 <script>{JS}</script></body></html>'''

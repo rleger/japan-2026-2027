@@ -4,9 +4,9 @@
 
 /* =====================================================================
    1. JETONS (design tokens)
-   Échelle typographique et espacements de Tailwind, trois palettes au choix
-   (data-theme sur <html> : ardoise par défaut, encre, sable) et deux densités
-   (data-density : confort par défaut, compact).
+   Échelle typographique et espacements de Tailwind ;
+   (palette Sable, appliquée par data-theme="sable" sur <html> ; les en-têtes
+   et cartouches viennent de sable.css).
    ===================================================================== */
 :root{
  /* typographie : taille / interligne (text-xs … text-5xl de Tailwind) */
@@ -39,15 +39,6 @@
  /* alias des anciens noms, encore utilisés dans quelques règles */
  --paper:var(--bg);--ai:var(--accent);--ai-soft:var(--accent-soft);--ai-mid:var(--accent-mid);--shu:var(--alert);--shu-soft:var(--alert-soft);--sand:var(--warm);--sand-line:var(--warm-line)
 }
-/* ---- palette « Encre » : gris zinc, accent noir, rouge pour les alertes ---- */
-html[data-theme="encre"]{
- --bg:#fafafa;--surface:#ffffff;--surface-2:#f4f4f5;
- --ink:#18181b;--ink2:#3f3f46;--mute:#71717a;--rule:#e4e4e7;--rule2:#d4d4d8;
- --accent:#18181b;--accent-ink:#ffffff;--accent-soft:#f4f4f5;--accent-mid:#d4d4d8;--accent-text:#18181b;
- --alert:#dc2626;--alert-soft:#fef2f2;--alert-line:#fecaca;--alert-text:#b91c1c;
- --warm:#fafaf9;--warm-line:#e7e5e4;--warm-ink:#57534e;
- --f-photo:#18181b;--seal:#dc2626
-}
 /* ---- palette « Sable » : gris stone chauds, accent bleu nuit, vermillon ---- */
 html[data-theme="sable"]{
  --bg:#fafaf9;--surface:#ffffff;--surface-2:#f5f5f4;
@@ -59,26 +50,6 @@ html[data-theme="sable"]{
  --f-food:#9a3e1e;--f-food-soft:#f9ece4; --f-cafe:#6f5134;--f-cafe-soft:#f3ece4; --f-bath:#2a6f97;--f-bath-soft:#e6f0f7; --f-see:#9a6b14;--f-see-soft:#f8f0dc; --f-shop:#8c2f5a;--f-shop-soft:#f7e8ef; --f-paper:#5b3f8f;--f-paper-soft:#efe9f7;
  --seal:#c73e2a
 }
-/* ---- palette « Zen » : noir et blanc, filets fins, le rouge seul pour ce qui compte ---- */
-html[data-theme="zen"]{
- --bg:#ffffff;--surface:#ffffff;--surface-2:#f5f5f4;
- --ink:#111111;--ink2:#3d3d3d;--mute:#7a7a7a;--rule:#e8e8e6;--rule2:#d6d6d3;
- --accent:#111111;--accent-ink:#ffffff;--accent-soft:#f5f5f4;--accent-mid:#d6d6d3;--accent-text:#111111;
- --alert:#b7282e;--alert-soft:#fff7f6;--alert-line:#efd3d2;--alert-text:#a8252a;
- --warm:#fafaf8;--warm-line:#e8e8e6;--warm-ink:#3d3d3d;
- --moss:#3d3d3d;--moss-soft:#f5f5f4; --kin:#3d3d3d;--kin-soft:#f5f5f4;
- --alb:#1f6f66;--alb-soft:#ffffff;--alb-line:#cfe3df;
- --dj:#6b3d62;--dj-soft:#ffffff;
- --f-food:#3d3d3d;--f-food-soft:#f5f5f4; --f-cafe:#3d3d3d;--f-cafe-soft:#f5f5f4; --f-bath:#3d3d3d;--f-bath-soft:#f5f5f4; --f-run:#3d3d3d;--f-run-soft:#f5f5f4;
- --f-photo:#3d3d3d;--f-photo-soft:#f5f5f4; --f-paper:#3d3d3d;--f-paper-soft:#f5f5f4; --f-see:#3d3d3d;--f-see-soft:#f5f5f4; --f-shop:#3d3d3d;--f-shop-soft:#f5f5f4;
- --seal:#b7282e;--shadow:none
-}
-/* sélecteur de palette (temporaire) */
-#themeFab{position:fixed;left:var(--s3);bottom:calc(68px + env(safe-area-inset-bottom));z-index:18;display:flex;gap:2px;padding:3px;background:var(--surface);border:1px solid var(--rule2);border-radius:var(--r-full);box-shadow:0 2px 8px rgba(0,0,0,.08)}
-#themeFab button{min-width:32px;height:30px;padding:0 var(--s2);border-radius:var(--r-full);font-size:var(--fs-xs);font-weight:600;color:var(--mute)} #themeFab button.on{background:var(--ink);color:#fff}
-@media(min-width:900px){#themeFab{bottom:var(--s4);left:var(--s4)}}
-/* ---- densité compacte ---- */
-html[data-density="compact"]{--fs-base:15px;--lh-base:22px;--lh-read:24px;--fs-md:14px;--lh-md:20px;--fs-sm:13px;--lh-sm:18px;--pad:12px;--gut:16px}
 /* grand texte */
 html.big{--fs-xs:13px;--lh-xs:18px;--fs-sm:15px;--lh-sm:22px;--fs-md:16.5px;--lh-md:24px;--fs-base:18px;--lh-base:27px;--lh-read:29px;--fs-lg:20px;--lh-lg:30px}
 
@@ -437,3 +408,7 @@ details.sub.c-albs>summary{color:var(--ink)} details.sub.c-albs .albh{margin-top
  .where{margin-top:var(--s8)} .ov .lb{font-size:16px} .ov .lbs{font-size:13.5px} .ov .st circle{r:12px;stroke-width:2.2} .ov .st.sel circle{r:14px} .ov .st text{font-size:13px} .ov .rt{stroke-width:2.4} .ov .rt.sel{stroke-width:3.4} .ov .ex{r:4.5px;stroke-width:2}
  .stays{columns:2;column-gap:var(--s8);margin-top:var(--s4)} .pair{break-inside:avoid} .dmapw .dmap{max-width:460px}
 }
+
+/* revue : cibles tactiles des petits accordéons, carte du jour plafonnée */
+details:not(.sub):not(.day)>summary{min-height:40px;display:flex;align-items:center}
+@media(min-width:900px){.dmapw .dmap{max-width:560px}}
