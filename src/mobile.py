@@ -750,10 +750,11 @@ function renderNow(){ const nb=$('#nowBody'); if(!nb) return; const now=new Date
  nb.innerHTML=html; nb.querySelector('[data-open-day]').addEventListener('click',e=>{ e.preventDefault(); day.open=true; day.scrollIntoView({block:'start'}); }); }
 renderNow(); setInterval(renderNow,60000);
 // grand écran : navigation gauche, colonne droite
-const desktop=()=>window.matchMedia('(min-width:900px)').matches;
+const desktop=()=>window.matchMedia('(min-width:900px)').matches; const wide=()=>window.matchMedia('(min-width:1200px)').matches;
 function buildLnav(){ const lt=$('.lnavtabs'); if(!lt) return; lt.innerHTML=''; $$('.tabs button').forEach(b=>{ const c=document.createElement('button'); c.innerHTML='<span class="tk">'+b.querySelector('.tk').textContent+'</span>'+b.querySelector('.tlab').textContent; c.dataset.v=b.dataset.v; c.className=b.classList.contains('on')?'on':''; c.addEventListener('click',()=>{ b.click(); buildLnav(); }); lt.appendChild(c); });
  const ld=$('.lnavdays'); ld.innerHTML=''; $$('.chapter').forEach(ch=>{ const a=document.createElement('a'); a.href='#'; a.className='chap'; a.textContent=ch.querySelector('h2').textContent; a.addEventListener('click',e=>{ e.preventDefault(); $('.tabs button[data-v=voyage]').click(); ch.scrollIntoView(); buildLnav(); }); ld.appendChild(a); ch.querySelectorAll('details.day').forEach(d=>{ const x=document.createElement('a'); x.href='#'; x.textContent=d.querySelector('.dow').textContent.toLowerCase()+' · '+d.querySelector('.ttl').textContent; if(d.classList.contains('today')) x.classList.add('today'); x.addEventListener('click',e=>{ e.preventDefault(); $('.tabs button[data-v=voyage]').click(); d.open=true; d.scrollIntoView(); buildLnav(); }); ld.appendChild(x); }); }); }
-function layout(){ if(desktop()){ dayEls.forEach(d=>d.open=true); buildLnav(); const rs=$('#rside'); const nowEl=$('#now'); if(rs && nowEl && !rs.contains(nowEl)){ rs.appendChild(nowEl); } } }
+const nowHome=$('#now')&&$('#now').parentElement; const nowNext=$('#now')&&$('#now').nextElementSibling;
+function layout(){ if(desktop()){ dayEls.forEach(d=>d.open=true); buildLnav(); } const rs=$('#rside'); const nowEl=$('#now'); if(!rs||!nowEl) return; if(wide()){ if(!rs.contains(nowEl)) rs.appendChild(nowEl); } else if(rs.contains(nowEl) && nowHome){ nowHome.insertBefore(nowEl, nowNext && nowNext.parentElement===nowHome ? nowNext : null); } }
 layout(); window.addEventListener('resize',layout);
 })();
 '''
