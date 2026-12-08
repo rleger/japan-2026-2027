@@ -73,38 +73,6 @@ html[data-theme="zen"]{
  --f-photo:#3d3d3d;--f-photo-soft:#f5f5f4; --f-paper:#3d3d3d;--f-paper-soft:#f5f5f4; --f-see:#3d3d3d;--f-see-soft:#f5f5f4; --f-shop:#3d3d3d;--f-shop-soft:#f5f5f4;
  --seal:#b7282e;--shadow:none
 }
-html[data-theme="zen"] h1,html[data-theme="zen"] h2,html[data-theme="zen"] .dtt .ttl,html[data-theme="zen"] .cover .ct,html[data-theme="zen"] .nowh b,html[data-theme="zen"] .stats b{font-weight:500}
-html[data-theme="zen"] .kicker,html[data-theme="zen"] .hero .reg,html[data-theme="zen"] .albh,html[data-theme="zen"] .cover .ck1{font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-variant:normal}
-html[data-theme="zen"] .kicker::first-letter{text-transform:uppercase}
-html[data-theme="zen"] .sh{font-weight:500;letter-spacing:.02em}
-html[data-theme="zen"] .shi{background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule2);color:var(--ink2)}
-html[data-theme="zen"] .s-coince .shi,html[data-theme="zen"] .shi.s-coince,html[data-theme="zen"] .shi.s-block{color:var(--alert);box-shadow:inset 0 0 0 1px var(--alert-line)}
-html[data-theme="zen"] .shi.s-alb{color:var(--alb);box-shadow:inset 0 0 0 1px var(--alb-line)} html[data-theme="zen"] .shi.s-dj{color:var(--dj)}
-html[data-theme="zen"] .sh.s-coince,html[data-theme="zen"] .sh.s-block{color:var(--alert-text)} html[data-theme="zen"] .sh.s-alb{color:var(--alb)} html[data-theme="zen"] .sh.s-dj{color:var(--dj)}
-html[data-theme="zen"] .gc .gk{color:var(--ink2)}
-html[data-theme="zen"] .callout,html[data-theme="zen"] .now,html[data-theme="zen"] .callout.c-prat,html[data-theme="zen"] .callout.c-night,html[data-theme="zen"] .callout.c-dj,html[data-theme="zen"] .warnbox{background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule2)}
-html[data-theme="zen"] .callout.c-table,html[data-theme="zen"] .callout.c-rep,html[data-theme="zen"] .callout.c-wx,html[data-theme="zen"] .callout.c-opts{box-shadow:none}
-html[data-theme="zen"] .callout.c-alb{box-shadow:inset 0 0 0 1px var(--alb-line)} html[data-theme="zen"] .callout.c-dj{box-shadow:inset 0 0 0 1px #e4d3e1}
-html[data-theme="zen"] .c-coince{background:var(--surface);box-shadow:inset 0 0 0 1px var(--alert-line)}
-html[data-theme="zen"] .nowstep.next{background:var(--surface-2)} html[data-theme="zen"] .nowstep{border-top-color:var(--rule)}
-html[data-theme="zen"] .jp{box-shadow:inset 0 0 0 1px var(--rule)}
-html[data-theme="zen"] .tl.car{background:var(--surface-2);border-bottom-color:var(--rule)}
-html[data-theme="zen"] .dnum{border-width:1px;font-weight:500} html[data-theme="zen"] .tocl .kj{border-color:var(--rule2)}
-html[data-theme="zen"] .btn{background:var(--ink)} html[data-theme="zen"] .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--rule2)}
-html[data-theme="zen"] .tabs button.on::before{background:var(--ink)}
-html[data-theme="zen"] .hero{background:#111} html[data-theme="zen"] .hero .kj{background:rgba(17,17,17,.55)}
-html[data-theme="zen"] .hd b{color:var(--mute)} html[data-theme="zen"] .tt,html[data-theme="zen"] .tld,html[data-theme="zen"] .nowstep .tt{color:var(--ink2)}
-html[data-theme="zen"] .resa.c,html[data-theme="zen"] .lvl.i{background:var(--surface-2);color:var(--ink2)}
-html[data-theme="zen"] .fchip.on{background:var(--ink);border-color:var(--ink)}
-html[data-theme="zen"] .top .kj,html[data-theme="zen"] .cover .ckj{transform:none;border-radius:4px}
-html[data-theme="zen"] .cover .ct{color:var(--ink)} html[data-theme="zen"] .cover .ct i{color:var(--mute)}
-html[data-theme="zen"] mark{background:#f3f3f1;box-shadow:inset 0 -2px 0 var(--alert)}
-html[data-theme="zen"] a{text-decoration-color:var(--rule2)}
-html[data-theme="zen"] details.day.today{background:none;border-left-color:var(--alert)}
-html[data-theme="zen"] .stay.sel{background:none}
-html[data-theme="zen"] .ov .st circle{fill:var(--ink)} html[data-theme="zen"] .ov .rt{stroke:var(--ink);stroke-opacity:.35} html[data-theme="zen"] .ov .ex{stroke:var(--ink)}
-html[data-theme="zen"] .lnavtabs button.on{box-shadow:inset 0 0 0 1px var(--rule2)}
-html[data-theme="zen"] main>section.view{border-color:var(--rule2)}
 /* sélecteur de palette (temporaire) */
 #themeFab{position:fixed;left:var(--s3);bottom:calc(68px + env(safe-area-inset-bottom));z-index:18;display:flex;gap:2px;padding:3px;background:var(--surface);border:1px solid var(--rule2);border-radius:var(--r-full);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 #themeFab button{min-width:32px;height:30px;padding:0 var(--s2);border-radius:var(--r-full);font-size:var(--fs-xs);font-weight:600;color:var(--mute)} #themeFab button.on{background:var(--ink);color:#fff}

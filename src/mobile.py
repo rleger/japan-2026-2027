@@ -590,7 +590,7 @@ def render_daynav():
 cover = A.COVER
 home = f'''<section class="cover"><div class="ckj">{cover["kanji"]}</div><div class="ck1">{esc(E.KICKER if MODE == 'allibert' else cover["kicker"])}</div><h1 class="ct">Japon <i>en hiver</i></h1><div class="cd">{esc(cover["dates"])}</div><p>{esc(cover["line"])}</p>
 <div class="stops">{"".join("<span>"+esc(s)+"</span>" for s in cover["stops"])}</div>
-<button class="btn today" id="todayBtn">{ico("days")} Aujourd'hui</button></section>{f'<figure class="coverph"><img src="{img(E.COVER_PHOTO[0], 1200, 70)}" alt=""><figcaption>{esc(E.COVER_PHOTO[1])}</figcaption></figure>' if MODE == 'allibert' else ''}'''
+<button class="btn today" id="todayBtn">{ico("days")} Aujourd'hui</button></section>{f'<figure class="coverph"><span class="zstamp">日本の冬</span><img src="{img(E.COVER_PHOTO[0], 1200, 70)}" alt=""><figcaption>{esc(E.COVER_PHOTO[1])}</figcaption></figure>' if MODE == 'allibert' else ''}'''
 brief = "".join(f'<details class="sub" data-s="info" data-title="{esc(a)}"><summary>{shi("info")}{esc(a)}</summary><p>{E.BRIEF_OVERRIDES.get(a, b) if MODE == "allibert" else b}</p></details>' for a, b in A.OVERVIEW['brief'])
 overview = f'<div class="pad"><div class="kicker">{esc(A.OVERVIEW["kicker"])}</div><h1>{esc(A.OVERVIEW["title"])}</h1><p class="intro">{A.OVERVIEW["intro"]}</p>{brief}</div>'
 chapters = "".join(render_chapter(ch) for ch in CHAPTERS)
@@ -598,6 +598,7 @@ lodgings = "".join(render_lodging(ch) for ch in CHAPTERS)
 toc = "".join(f'<a class="tocl t-{ch["theme"]}" href="#voyage" data-target="ch-{ch["key"]}"><span class="kj">{ch["kanji"]}</span><div><b>{esc(ch["title"])}</b><small>{esc(ch["subtitle"])}</small></div>{ico("chev","chev")}</a>' for ch in CHAPTERS)
 
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "theme.css"), encoding="utf-8").read()
+CSS += "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "zen.css"), encoding="utf-8").read().replace("§", 'html[data-theme="zen"]')
 
 JS = r'''
 (function(){
@@ -800,7 +801,7 @@ def build():
     def wf(n):
         with open(os.path.join(FONTS, n), "rb") as f: return "data:font/woff2;base64," + base64.b64encode(f.read()).decode()
     with open(DM.base_jpeg(), "rb") as f: daymap = "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
-    css = CSS.replace("DAYMAP_RATIO", f"{DM.PX}/{DM.H}").replace("DAYMAP", daymap).replace("INTER400", wf("inter-latin-400-normal.woff2")).replace("INTER500", wf("inter-latin-500-normal.woff2")).replace("INTER600", wf("inter-latin-600-normal.woff2"))
+    css = CSS.replace("DAYMAP_RATIO", f"{DM.PX}/{DM.H}").replace("DAYMAP", daymap).replace("INTER400", wf("inter-latin-400-normal.woff2")).replace("INTER500", wf("inter-latin-500-normal.woff2")).replace("INTER600", wf("inter-latin-600-normal.woff2")).replace("JOS300L", wf("josefin-sans-latin-300-normal.woff2")).replace("JOS300X", wf("josefin-sans-latin-ext-300-normal.woff2")).replace("JOS400L", wf("josefin-sans-latin-400-normal.woff2")).replace("JOS400X", wf("josefin-sans-latin-ext-400-normal.woff2")).replace("JOS600L", wf("josefin-sans-latin-600-normal.woff2")).replace("JOS600X", wf("josefin-sans-latin-ext-600-normal.woff2"))
     doc = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f8fafc"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Japon"><link rel="apple-touch-icon" href="{{ICON180}}"><link rel="icon" href="{{ICON192}}"><link rel="manifest" href="{{MANIFEST}}">
 <script>(function(){{try{{var q=new URLSearchParams(location.search),h=document.documentElement,t=q.get('theme'),d=q.get('dens');if(t){{localStorage.setItem('jp7.theme',JSON.stringify(t))}}if(d){{localStorage.setItem('jp7.dens',JSON.stringify(d))}}t=JSON.parse(localStorage.getItem('jp7.theme')||'"ardoise"');d=JSON.parse(localStorage.getItem('jp7.dens')||'"confort"');if(t&&t!=='ardoise')h.setAttribute('data-theme',t);if(d&&d!=='confort')h.setAttribute('data-density',d);if(JSON.parse(localStorage.getItem('jp7.big')||'false'))h.classList.add('big')}}catch(e){{}}}})()</script>
