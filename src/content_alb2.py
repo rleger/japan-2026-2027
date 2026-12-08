@@ -325,3 +325,23 @@ TEXT_FIXES = [
      "(dossier T7J40LQCQ000, convocation du 1er décembre 2026 ; les deux nuits du Kumano au Kawayu Onsen Fujiya sont réservées par nous) : mêmes dates, mêmes étapes, les hôtels confirmés. Allibert a réservé les trains, les cars, la voiture, les hôtels, la journée guidée à Kyoto, et fournit le roadbook, les plans, le pocket wifi et une assistance francophone sur place. Ce qui vient de l'agence porte la marque Allibert verte."),
     ("Azusa Tokyo → Matsumoto, Hida et Kintetsu vers Ise, Nankai depuis l'aéroport du Kansai, shinkansen Osaka → Kyoto, Nozomi Kyoto → Tokyo avec siège réservé", "Azusa 9, Hida 6, Rapid Mie 9, Nozomi 36"),
 ]
+
+TRAJET_OVERRIDES[("kyoto", "7")] = [
+    ("8 h 15", "Hôtel → métro Shinsaibashi", "The Gate Hotel à 1 min de la station (ligne Midōsuji, sortie 1) ; le roadbook conseille de partir dès 8 h, l'itinéraire Allibert ci-dessous est le dernier raisonnable", "5 min", ""),
+    ("8 h 31 (ou 9 h 01)", "Shinsaibashi → Umeda", "métro Midōsuji, voie 2, 6 min, cartes IC ; puis 5 min à pied d'Umeda à la gare JR d'Osaka", "15 min", "L"),
+    ("8 h 46 (ou 9 h 16)", "Osaka → Kyoto", "JR ligne Tōkaidō, train rapide spécial, voie 8 en général, 30 min, payé avec la carte IC (pas de réservation)", "30 min", "L"),
+    ("vers 9 h 20", "Valises à la réception du Richmond Hotel Premier Kyoto Ekimae", "500 m de la sortie centrale (nord) de la gare ; chambre à partir de 14 h", "10 min", ""),
+    ("10 h 00", "Rendez-vous avec le guide francophone à la réception de l'hôtel", "journée guidée jusqu'à 18 h (17 h selon le roadbook), programme composé avec lui ; entrées, repas et transports à notre charge", "journée", "O"),
+]
+SECTION_OVERRIDES[("kyoto", "7")] = [
+    ("MATIN", "Itinéraire conseillé par Allibert : métro Midōsuji de Shinsaibashi à Umeda (9 h 01, 6 min), 5 min à pied jusqu'à la gare JR d'Osaka, train rapide JR de 9 h 16 vers Kyoto (30 min), le tout avec les cartes IC ; le roadbook suggère de partir dès 8 h pour garder de la marge. Valises déposées à la réception du Richmond Hotel Premier Kyoto Ekimae (500 m de la sortie centrale). <b>À 10 h 00, le guide francophone attend à la réception</b> : c'est lui qui mène la journée. Notre souhait, à discuter avec lui : Fushimi Inari et ses tunnels de torii, puis le Tōfuku-ji."),
+    ("APRÈS-MIDI", "Higashiyama : ▲ le Kiyomizu-dera et sa terrasse de bois sur pilotis, les ruelles pavées de Sannenzaka et Ninenzaka, le Kōdai-ji, le sanctuaire Yasaka. Le guide connaît les passages qui évitent la foule du Nouvel An. Fin de la journée guidée vers 18 h, il nous raccompagne à l'hôtel ou au lieu de notre choix."),
+    ("SOIR", "Gion à la tombée de la nuit, où l'on croise parfois une geiko. Dîner à Pontochō, ruelle de restaurants au bord de la rivière Kamo, ou dans une maison d'obanzai, la cuisine familiale de Kyoto."),
+]
+PRATIQUE_OVERRIDES[("kyoto", "7")] = [
+    "Rendez-vous ferme : <b>10 h 00 à la réception du Richmond Hotel Premier Kyoto Ekimae</b>, valises déjà déposées. Trajet Osaka → Kyoto avec les cartes IC (métro Midōsuji puis JR), pas de billet à retirer ; partir de l'hôtel avant 8 h 30.",
+    "Demander au guide, dès le départ, ce que nous voulons voir en priorité (Fushimi Inari tôt, Higashiyama ensuite) et où il déjeune : c'est souvent la meilleure adresse de la journée. Nos entrées, repas et transports restent à notre charge, les siens aussi d'usage.",
+    "Vêtements chauds et chaussures de marche : la journée se fait dehors, 10 à 12 km au total, 2 à 8 °C en janvier à Kyoto.",
+    "Kiyomizu-dera, Kōdai-ji et Fushimi Inari sont ouverts le 7 janvier ; les files du Nouvel An retombent après le 5.",
+]
+HEAD_OVERRIDES[("kyoto", "7")] = [("MARCHE", "journée guidée à pied, 10 à 12 km"), ("TRAJETS", "métro puis JR Osaka → Kyoto 9 h 01 → 9 h 46, guide à 10 h"), ("NUIT", "Kyoto")]
