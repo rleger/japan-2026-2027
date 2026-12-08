@@ -537,8 +537,8 @@ def render_tools():
 <details class="sub tool"><summary>{shi("morning")}Chaque matin <small id="moDate"></small></summary><p class="note">La liste se remet à zéro chaque jour.</p>{morning}</details>
 <details class="sub tool" id="t-journal"><summary>{shi("journal")}Carnet de route</summary><p class="note">Quelques lignes, une photo, la dépense du jour. Tout reste sur le téléphone ; exporter en fin de voyage.</p><div class="jtotal" id="jTotal"></div>{journal}<div class="links"><button class="pill" id="expJson">Exporter JSON</button><button class="pill" id="expTxt">Exporter texte</button></div></details>
 <details class="sub tool"><summary>{shi("settings")}Réglages</summary>
-<div class="lbl">Palette</div><div class="opts" id="themeOpts"><label><input type="radio" name="theme" value="ardoise"><i class="sw2" style="background:#4338ca"></i>Ardoise</label><label><input type="radio" name="theme" value="encre"><i class="sw2" style="background:#18181b"></i>Encre</label><label><input type="radio" name="theme" value="sable"><i class="sw2" style="background:#1e3a5f"></i>Sable</label></div>
-<p class="note">Ardoise : gris froids et bleu indigo. Encre : noir et blanc, rouge pour les alertes. Sable : gris chauds, bleu nuit et vermillon.</p>
+<div class="lbl">Palette</div><div class="opts" id="themeOpts"><label><input type="radio" name="theme" value="ardoise"><i class="sw2" style="background:#4338ca"></i>Ardoise</label><label><input type="radio" name="theme" value="encre"><i class="sw2" style="background:#18181b"></i>Encre</label><label><input type="radio" name="theme" value="sable"><i class="sw2" style="background:#1e3a5f"></i>Sable</label><label><input type="radio" name="theme" value="zen"><i class="sw2" style="background:#fff;border-color:#111"></i>Zen</label></div>
+<p class="note">Ardoise : gris froids et bleu indigo. Encre : noir et blanc, rouge pour les alertes. Sable : gris chauds, bleu nuit et vermillon. Zen : noir et blanc, filets fins, le rouge seul pour ce qui compte.</p>
 <div class="lbl">Densité</div><div class="opts" id="densOpts"><label><input type="radio" name="dens" value="confort">Confort</label><label><input type="radio" name="dens" value="compact">Compact</label></div>
 <label class="sw"><input type="checkbox" id="bigText"> Grand texte</label><label class="sw">Code Papiers (4 chiffres, vide = aucun) <input type="password" inputmode="numeric" maxlength="4" id="pinSet" placeholder="····"></label><p class="note">Le code masque seulement l'affichage ; ce n'est pas un chiffrement.</p></details>
 </div>'''
@@ -700,6 +700,8 @@ const applyTheme=()=>{ const t=LS.get('jp7.theme','ardoise'), d=LS.get('jp7.dens
 $$('#themeOpts input').forEach(r=>{ r.checked=(r.value===LS.get('jp7.theme','ardoise')); r.addEventListener('change',()=>{ LS.set('jp7.theme',r.value); applyTheme(); toast('Palette '+r.value); }); });
 $$('#densOpts input').forEach(r=>{ r.checked=(r.value===LS.get('jp7.dens','confort')); r.addEventListener('change',()=>{ LS.set('jp7.dens',r.value); applyTheme(); }); });
 applyTheme();
+const fabSync=()=>{ const t=LS.get('jp7.theme','ardoise'); $$('#themeFab button').forEach(b=>b.classList.toggle('on',b.dataset.t===t)); };
+$$('#themeFab button').forEach(b=>b.addEventListener('click',()=>{ LS.set('jp7.theme',b.dataset.t); $$('#themeOpts input').forEach(r=>r.checked=(r.value===b.dataset.t)); applyTheme(); fabSync(); })); fabSync();
 const big=$('#bigText'); if(big){ big.checked=!!LS.get('jp7.big',false); document.documentElement.classList.toggle('big',big.checked); big.addEventListener('change',()=>{ LS.set('jp7.big',big.checked); document.documentElement.classList.toggle('big',big.checked); }); }
 // convertisseur
 const rate=$('#cvRate'), cvY=$('#cvY'), cvE=$('#cvE');
@@ -824,6 +826,7 @@ def build():
 <div class="cvbig" id="cvBig"></div>
 <p class="note">Taux de la Banque centrale européenne quand le réseau est là (mis à jour une fois par jour), sinon le dernier taux connu. Modifiable dans Outils.</p></div></div>
 {render_daynav()}
+<div id="themeFab" aria-label="Palette (essai)"><button data-t="ardoise">A</button><button data-t="encre">B</button><button data-t="sable">C</button><button data-t="zen">Zen</button></div>
 <div id="toast"></div>
 <div id="lb"><button id="lbClose" aria-label="Fermer">{ico("close")}</button><img alt=""><div class="hint">Faites défiler pour explorer la carte</div></div>
 <script>{JS}</script></body></html>'''
