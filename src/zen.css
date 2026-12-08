@@ -229,3 +229,35 @@
 § .stats b{font-size:26px;line-height:32px;white-space:nowrap}
 § .cover{padding-bottom:var(--s16)}
 @media(max-width:430px){ § .top .brand b{font-size:11px;letter-spacing:.12em} }
+
+/* ---------- un soupçon de couleur par famille d'information ----------
+   Couleurs traditionnelles japonaises, éteintes : un petit carré devant
+   chaque étiquette, la même teinte sur l'étiquette des adresses. */
+§{
+ --f-food:#c0622f;   /* kaki : manger, à table, à goûter */
+ --f-cafe:#8a5a3b;   /* cha : cafés, bars */
+ --f-bath:#2f5d8a;   /* ai : bains, météo, chaque matin */
+ --warm-ink:#3b3f78; /* kon : la nuit, hôtels */
+ --kin:#b08a1e;      /* yamabuki : à voir, histoire, repères */
+ --moss:#4f7d4a;     /* wakatake : marche, course, gens d'ici */
+ --f-run:#4f7d4a; --f-see:#b08a1e;
+ --f-paper:#9b5f78;  /* sakura-nezumi : papeterie */
+ --f-shop:#9b5f78;   /* boutiques */
+ --f-photo:#6b6b6b;
+}
+§ .shi{display:inline-block;width:8px;height:8px;flex:none;background:var(--c,var(--ink));box-shadow:none;border-radius:0;margin-right:var(--s3)}
+§ .shi .i{display:none}
+§ .sh .shi{margin-right:var(--s3)}
+§ details.sub>summary .shi{margin-right:var(--s1)}
+§ .c-coince>summary::before{display:none}
+§ .s-prog{--c:#c4c4c1} § .s-prat,§ .s-traj,§ .s-addr{--c:var(--ink)}
+§ .s-night,§ .s-hotel{--c:var(--warm-ink)} § .s-coince,§ .s-block{--c:var(--red)}
+§ .s-alb{--c:var(--alb)} § .s-dj{--c:var(--dj)}
+§ .callout.c-night{border-top-color:var(--warm-ink)} § .callout.c-night .sh{color:var(--warm-ink)}
+/* adresses : l'étiquette prend la couleur de sa famille */
+§ .gc .gk{border-color:var(--c);color:var(--c);display:flex;align-items:center}
+§ .gc .gk .shi{width:6px;height:6px;margin-right:6px}
+§ .fchip{border-color:#cfcfcc}
+§ .dad .shi{width:7px;height:7px}
+§ .tt{width:84px}
+@media(max-width:430px){ § .top .brand b{display:none} }
