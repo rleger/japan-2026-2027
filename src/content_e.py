@@ -11,22 +11,22 @@ INTRO = ("Ce carnet suit le programme sur-mesure d'Allibert Trekking (devis n°2
 # Ce qui est compris dans le devis Allibert (programme V2) et ce qui reste à notre charge
 INCLUDED = dict(
     yes=[
-        "Accueil à l'aéroport de Haneda le 27 décembre au soir par un représentant francophone, qui accompagne jusqu'à l'hôtel en transport public ; remise des documents et du pocket wifi illimité (pour deux, tout le séjour).",
-        "Douze nuits d'hôtel avec petit-déjeuner (sauf le 27, arrivée tardive), le dîner à l'hôtel Urashima le 5 janvier. Les nuits des 3 et 4 janvier (Kumano) sont déduites du devis : nous les réservons nous-mêmes au Kawayu Onsen Fujiya.",
-        "Les trains payables à l'avance : Azusa Tokyo → Matsumoto, Hida et Kintetsu vers Ise, Nankai depuis l'aéroport du Kansai, shinkansen Osaka → Kyoto, Nozomi Kyoto → Tokyo avec siège réservé. Une carte Icoca chargée de 5 000 yens (29 €) pour les métros et bus des villes.",
-        "La voiture de location du 3 janvier (Ise) au 6 janvier (aéroport du Kansai), en aller simple, un conducteur inclus.",
-        "Les cars Matsumoto → Takayama et Takayama ⇄ Shirakawa-gō : réservés par Allibert, mais à payer sur place (environ 40 € et 20 € par personne selon eux ; 25 € et 32 € selon les tarifs publics).",
-        "La journée guidée à Kyoto le 7 janvier, avec un guide francophone.",
-        "Le roadbook détaillé, la traduction du permis d'un conducteur, l'assistance 24 h/24 en français.",
+        "Accueil à l'aéroport de Haneda le 27 décembre au soir par un représentant francophone, qui accompagne jusqu'à l'hôtel en transport public ; remise de l'enveloppe (cartes IC, billets, vouchers, traduction du permis) ; le pocket wifi (15 jours) est livré au premier hôtel.",
+        "Douze nuits d'hôtel avec petit-déjeuner (le Nohga compris dès le 28), le dîner à l'hôtel Urashima le 5 janvier ; tous confirmés avec numéro de réservation (liste du 1er décembre). Les nuits des 3 et 4 janvier (Kumano) sont déduites du devis : nous les réservons nous-mêmes au Kawayu Onsen Fujiya.",
+        "Les trains réservés, billets dans l'enveloppe : Azusa 9 (30 déc., 9 h 00), Hida 6 et Rapid Mie 9 (2 janv., 9 h 36 et 12 h 37), Nozomi 36 (9 janv., 17 h 01). Deux cartes IC chargées de 5 000 yens (29 €) chacune pour métros, bus et trains locaux, y compris le trajet Osaka → Kyoto du 7.",
+        "La voiture Toyota (catégorie C2, GPS anglais) du 3 janvier 10 h à Ise au 6 janvier 18 h à Osaka Namba, en aller simple, un conducteur inclus ; péages et essence à notre charge.",
+        "Les cars Alpico Matsumoto → Takayama (31 déc., 9 h 55) et Nohi Takayama ⇄ Shirakawa-gō (1er janv., 9 h 35 et 14 h 00) : réservés et dans la liste des prestations, fiches de réservation dans l'enveloppe.",
+        "La journée guidée à Kyoto le 7 janvier, de 10 h à 18 h, guide francophone à la réception de l'hôtel ; nos entrées, repas et transports restent à payer.",
+        "Le roadbook, les plans, la traduction du permis d'un conducteur, l'assistance francophone sur place (Takada Travel, et un numéro d'urgence WhatsApp 24 h/24).",
     ],
     no=[
         "Les vols (réservés par nous : Air France, 3 431 € pour deux) et les trains Besançon ⇄ Paris.",
         "Les deux nuits du Kumano (3 et 4 janvier) : Kawayu Onsen Fujiya, réservé par nous, dîners et petits-déjeuners compris.",
         "Les déjeuners et les dîners (sauf le 5 janvier), les boissons ; Allibert compte 8 à 12 € par repas, comptez plutôt 15 à 25 €.",
-        "Les entrées des temples, musées, bains ; les cars de montagne (à régler sur place) ; le dîner du réveillon, à réserver par nous.",
-        "La traduction du permis du second conducteur (70 € chez Japan Experience) et son ajout au contrat de location ; l'assurance annulation (option Allibert 4,45 %, ou 3,15 % en complément d'une carte bancaire).",
+        "Les entrées des temples, musées, bains ; les taxes de séjour et de bains ; les taxis ; le dîner du réveillon, à réserver par nous.",
+        "La traduction du permis du second conducteur (70 € chez Japan Experience) ; l'assurance (aucune option Allibert souscrite : nos assistances La Médicale et Helsana, numéros dans Infos et Outils).",
     ],
-    todo="Au 3 novembre : devis valable jusqu'au 4 novembre, acompte de 35 % par carte à verser via le bulletin d'inscription ; eph Takayama en option chez Allibert, Fujiya réservé par nous ; dîner du réveillon à réserver par nous ; cars réservés par Allibert mais payés sur place ; Nozomi avec siège réservé.",
+    todo="Au 8 décembre : dossier Allibert reçu (convocation, hôtels, prestations, roadbook, conseils, plans). Tout est réservé et payé, y compris les cars Alpico et Nohi. Restent à notre charge : repas sauf petits-déjeuners et les deux dîners de ryokan (Fujiya, Urashima), entrées, taxis, péages et essence, transports locaux au-delà des 10 000 yens (57 €) des deux cartes IC, et le second permis traduit si l'on veut conduire à deux.",
 )
 
 # Hôtels du programme V2, par chapitre : (nom, adresse, requête Google Maps, site, notes)

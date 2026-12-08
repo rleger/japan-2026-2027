@@ -274,6 +274,24 @@ details.day.today{border-left:3px solid var(--shu);padding-left:12px;margin-left
 details.sub.c-djs .djn{margin-bottom:10px} details.sub.c-djs .djn p{font-size:14.5px;line-height:1.6}
 .fchip.djf{color:#7a3b6e;border-color:#e3cddc} .fchip.djf.on{background:#7a3b6e;border-color:#7a3b6e;color:#fff}
 
+/* ---------- Allibert (dossier de l'agence) ---------- */
+:root{--alb:#0f766e;--alb-soft:#e6f3f1;--alb-line:#bfe0da}
+.s-alb{--c:var(--alb);--b:#fff}
+.albtag{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;letter-spacing:.04em;color:#fff;background:var(--alb);border-radius:999px;padding:2px 8px 2px 6px;vertical-align:middle;flex:none} .albtag .i{width:12px;height:12px}
+.callout.c-alb{background:var(--alb-soft);box-shadow:inset 0 0 0 1px var(--alb-line)} .callout.c-alb .shi{background:#fff}
+.albsec{margin:10px 0 0} .albh{font-size:12px;font-weight:600;color:var(--alb);margin:10px 0 4px} .albsec:first-of-type .albh{margin-top:4px}
+.albp{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--alb-line);font-size:14px;line-height:1.45} .albp:first-of-type{border-top:0} .albp b{flex:none;width:112px;white-space:normal;line-height:1.35;color:var(--ink);font-variant-numeric:tabular-nums} .albp span{flex:1} .albp small{display:block;color:var(--ink2);font-size:12.5px}
+.albwarn ul{margin:0;padding-left:18px} .albwarn li{font-size:14px;margin-bottom:4px}
+.albmore{margin-top:10px;border-top:1px solid var(--alb-line);padding-top:4px} .albmore>summary{font-size:13.5px;font-weight:500;color:var(--alb);padding:6px 0} .albmore .djn{margin:8px 0} .albmore .djn b{display:block;font-size:14.5px} .albmore .djn p{font-size:14px;line-height:1.55;color:var(--ink2)}
+.albsrc{font-size:12px;color:var(--alb);margin:8px 0 0} .albsrc2{color:var(--alb)}
+.albmap{margin:12px 0 0;background:#fff;border-color:var(--alb-line)} .albmap figcaption{color:var(--alb)}
+.albline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12.5px;color:var(--ink2);margin:2px 0 8px;line-height:1.4} .albtel{display:inline-flex;align-items:center;gap:3px;color:var(--alb);font-weight:500} .albtel .i{width:13px;height:13px}
+details.sub.c-albs>summary{color:var(--ink)} details.sub.c-albs .albh{margin-top:14px}
+.albcs{display:grid;gap:10px;margin:6px 0 12px} .albc{display:grid;gap:3px} .albc b{font-size:14px} .albc .pill{justify-self:start;color:var(--alb);border-color:var(--alb-line)} .albc .pill .i{color:var(--alb)} .albc small{font-size:12.5px;color:var(--mute)}
+.tbl.alb td:nth-child(n+2){white-space:normal;text-align:left} .tbl.alb td small{color:var(--ink2);font-size:12px} .tbl.alb{font-size:13.5px}
+.fchip.albf{color:var(--alb);border-color:var(--alb-line)} .fchip.albf.on{background:var(--alb);border-color:var(--alb);color:#fff}
+.c-alb[data-s] .djn b{font-weight:600}
+
 /* ---------- infos ---------- */
 .tbl{width:100%;font-size:13.5px;margin:6px 0 4px} .tbl th{font-size:12px;font-weight:600;text-align:left;padding:8px;background:#efeeec;color:var(--ink2);border-bottom:1px solid var(--rule2)} .tbl td{padding:8px;border-top:1px solid var(--rule);vertical-align:top} .tbl td:nth-child(n+2){white-space:nowrap;text-align:right} .tbl.cmp td:nth-child(n+2){white-space:normal;text-align:left;width:25%}
 .src li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}

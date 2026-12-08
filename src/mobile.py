@@ -13,6 +13,12 @@ try:
     import content_dj as DJ
 except ImportError:
     DJ = None
+import content_alb2 as AL
+try:
+    import content_alb as AR
+except ImportError:
+    AR = None
+ALB = "Allibert"
 DJS = "Direction Japon HS n°2"
 if G is not None and DJ is not None:
     G.GUIDE = list(G.GUIDE)
@@ -21,6 +27,13 @@ if G is not None and DJ is not None:
         if _d.get("hours", "").lower().startswith("non indiqu"): _d["hours"] = "Horaires " + _d["hours"][0].lower() + _d["hours"][1:]
         if _d.get("price"): _d["hours"] = (_d.get("hours", "") + (" ; " if _d.get("hours") else "") + _d["price"]).strip()
         G.GUIDE.append(_d)
+if G is not None and AR is not None:
+    G.GUIDE = list(G.GUIDE)
+    _names = {g["name"] for g in G.GUIDE}
+    for _g in getattr(AR, "ALB_GUIDE", []):
+        if _g["name"] in _names: continue
+        _d = dict(_g); _d["src"] = "alb"; G.GUIDE.append(_d)
+if G is not None and DJ is not None:
     for _a in getattr(DJ, "ALREADY_IN_GUIDE", []):
         for _g in G.GUIDE:
             if _g["name"] == _a["existing"]: _g["djnote"] = (_a["page"], _a.get("adds", ""))
@@ -77,6 +90,7 @@ ICONS = dict(
     pin="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z",
     ext="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z",
     chev="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z",
+    mountain="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z",
     sun="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z",
     warn="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z",
     plus="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z",
@@ -100,7 +114,7 @@ ICONS = dict(
     translate="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z",
 )
 # badge d'icône coloré : chaque famille d'information a sa couleur et son pictogramme
-SH = dict(dj="book", prog="clock", prat="check", table="fork", rep="compass", traj="train", coince="warn", opts="plus", wx="sun", night="bed", addr="pin", hist="book", loc="people", taste="fork", anec="book",
+SH = dict(alb="mountain", dj="book", prog="clock", prat="check", table="fork", rep="compass", traj="train", coince="warn", opts="plus", wx="sun", night="bed", addr="pin", hist="book", loc="people", taste="fork", anec="book",
           manger="fork", cafe="cup", bain="drop", course="run", photo="camera", papeterie="pen", voir="eye", boutique="bag", hotel="bed", run="run",
           papers="todo", conv="yen", phrases="translate", nums="phone", konbini="store", pack="bag", morning="sun", journal="pen", settings="tune", block="warn", info="info", check="check", yen="yen")
 def shi(kind): return f'<span class="shi s-{kind}">{ico(SH.get(kind, "info"))}</span>'
@@ -150,6 +164,8 @@ def render_weather(k):
     if not links and k not in E.MOUNTAIN_DAYS and k in ("2026-12-26", "2027-01-11"): return ""
     return f'<div class="callout c-wx wx" data-lat="{pl[1]}" data-lon="{pl[2]}" data-date="{k}" data-place="{esc(pl[0])}">{sh("wx", "Météo et lumière · " + esc(pl[0]))}<div class="wxsun"></div><div class="wxbody"><small>Prévisions Open-Meteo quand le réseau est là (jusqu\'à 16 jours avant).</small></div>{extra}</div>'
 
+def alb_tag(): return f'<span class="albtag">{ico("mountain")}{ALB}</span>'
+
 def render_night(k):
     if MODE != 'allibert': return ""
     if k in E.NIGHT_OTHER:
@@ -163,7 +179,14 @@ def render_night(k):
     links += share_btn(name, addr, maps_url(mq))
     jp = E.HOTELS_JP.get(name, "")
     jph = f'<div class="jp" data-copy="{esc(jp)}"><span>{esc(jp)}</span><small>à montrer au chauffeur · toucher pour copier</small></div>' if jp else ""
-    return f'''<div class="callout c-night night" data-s="hotel" data-title="{esc(name)}">{sh("night", "La nuit · " + esc(when))}<b>{esc(name)}</b><div class="addr">{esc(addr)}</div>{jph}<details class="more"><summary>Accès, bains, horaires</summary><p>{notes}</p></details><div class="links">{links}</div></div>'''
+    resa = AL.HOTEL_RESA.get(k)
+    rl = ""
+    if resa:
+        no, ci, co, meals, tel, room, jpn = resa
+        bits = [f"réservation {esc(no)}" if no else "", f"check-in {esc(ci)}" if ci else "", f"check-out {esc(co)}" if co else "", esc(meals), esc(room)]
+        telh = f'<a href="tel:+81{tel.replace("-", "")[1:]}" class="albtel">{ico("phone")}{esc(tel)}</a>' if tel else ""
+        rl = f'<div class="albline">{alb_tag()}<span>{" · ".join(b for b in bits if b)}</span>{telh}</div>'
+    return f'''<div class="callout c-night night" data-s="hotel" data-title="{esc(name)}">{sh("night", "La nuit · " + esc(when))}<b>{esc(name)}</b><div class="addr">{esc(addr)}</div>{rl}{jph}<details class="more"><summary>Accès, bains, horaires</summary><p>{notes}</p></details><div class="links">{links}</div></div>'''
 
 def render_day_addresses(d_date):
     if not G or MODE != 'allibert': return ""
@@ -183,6 +206,11 @@ def render_day(ch, d):
         if ok in getattr(E, 'HEAD_OVERRIDES', {}): d['head'] = E.HEAD_OVERRIDES[ok]
         if ok in getattr(E, 'SECTION_OVERRIDES', {}): d['sections'] = E.SECTION_OVERRIDES[ok]
         if ok in getattr(E, 'TRAJET_OVERRIDES', {}): d['trajet'] = E.TRAJET_OVERRIDES[ok]
+        if ok in AL.HEAD_OVERRIDES: d['head'] = AL.HEAD_OVERRIDES[ok]
+        if ok in AL.PRATIQUE_OVERRIDES: d['pratique'] = AL.PRATIQUE_OVERRIDES[ok]
+        if ok in AL.COINCE_OVERRIDES: d['coince'] = AL.COINCE_OVERRIDES[ok]
+        if ok in AL.SECTION_OVERRIDES: d['sections'] = AL.SECTION_OVERRIDES[ok]
+        if ok in AL.TRAJET_OVERRIDES: d['trajet'] = AL.TRAJET_OVERRIDES[ok]
     head = "".join(f'<span class="hd"><b>{esc(a)}</b> {esc(b)}</span>' for a, b in d.get('head', []))
     photos = ""
     plist = list(d.get('photos') or [])
@@ -217,7 +245,7 @@ def render_day(ch, d):
         dmap = f'<div class="dmapw"><div class="dmap" style="{dsty}">{dsvg}</div><p class="dmcap">{badge}{esc(DM.DAYS[k]["label"])}<a href="#" class="dmall" data-ov="1">Vue d\'ensemble</a></p></div>'
     return f'''<details class="day" id="d-{k}" data-date="{k}" data-s="day">
 <summary><div class="dnum">{d["num"]}</div><div class="dtt"><div class="dow">{esc(d["dow"])}</div><div class="ttl">{esc(d["title"])}{stars}</div><div class="heads">{head}</div></div>{ico("chev","chev")}</summary>
-<div class="dbody">{dmap}{photos}{secs}{side}{render_dj_day(k)}{traj}{coince}{opts}{render_weather(k)}{render_night(k)}{render_day_addresses(date.fromisoformat(k))}</div></details>'''
+<div class="dbody">{dmap}{photos}{secs}{render_alb_day(k)}{side}{render_dj_day(k)}{traj}{coince}{opts}{render_weather(k)}{render_night(k)}{render_day_addresses(date.fromisoformat(k))}</div></details>'''
 
 def render_strip(st):
     nodes, segs = st['nodes'], st['segs']
@@ -260,12 +288,71 @@ def guide_link(ch):
     return out
 
 def dj_src(g):
+    if g.get("src") == "alb":
+        return f'<div class="djsrc albsrc2">{ico("mountain")}<span>Source : roadbook Allibert, p. {g.get("page", "")}</span></div>'
     if g.get("src") == "dj":
         return f'<div class="djsrc">{ico("book")}<span>Source : {DJS}, p. {g.get("page", "")}</span></div>'
     if g.get("djnote"):
         pg, adds = g["djnote"]
         return f'<div class="djsrc">{ico("book")}<span>Aussi dans {DJS}, p. {pg}{(" : " + esc(adds)) if adds else ""}</span></div>'
     return ""
+
+DATE_LABEL = {"2026-12-27": "27 déc.", "2026-12-28": "28 déc.", "2026-12-29": "29 déc.", "2026-12-30": "30 déc.", "2026-12-31": "31 déc.", "2027-01-01": "1er janv.", "2027-01-02": "2 janv.", "2027-01-03": "3 janv.", "2027-01-04": "4 janv.", "2027-01-05": "5 janv.", "2027-01-06": "6 janv.", "2027-01-07": "7 janv.", "2027-01-08": "8 janv.", "2027-01-09": "9 janv.", "2027-01-10": "10 janv.", "2027-01-11": "11 janv."}
+
+def render_alb_day(k):
+    """Encart Allibert de la journée : prestations réservées, plan du roadbook, suggestions, plans annexes."""
+    lab = DATE_LABEL.get(k, "")
+    pres = [p for p in AL.PRESTATIONS if p[0] == lab]
+    rb = AR.RB_DAYS.get(k) if AR else None
+    maps = AL.MAPS.get(k, [])
+    if not pres and not rb and not maps: return ""
+    out = ""
+    if pres:
+        rows = "".join(f'<div class="albp"><b>{esc((a + (" → " + b if b else "")) or "")}</b><span>{esc(t)}{(" <small>" + esc(dd) + "</small>") if dd else ""}</span></div>' for _, t, a, b, dd in pres)
+        out += f'<div class="albsec"><div class="albh">Réservé et payé par Allibert</div>{rows}</div>'
+    if rb:
+        if rb.get("plan"):
+            rows = "".join(f'<div class="albp"><b>{esc(a)}</b><span>{esc(b)}</span></div>' for a, b in rb["plan"])
+            out += f'<div class="albsec"><div class="albh">Le roadbook, pas à pas</div>{rows}</div>'
+        if rb.get("warnings"):
+            out += '<div class="albsec albwarn"><div class="albh">À ne pas rater selon Allibert</div><ul>' + "".join(f"<li>{esc(w)}</li>" for w in rb["warnings"]) + "</ul></div>"
+        sug = rb.get("suggestions") or []; eat = rb.get("eat") or []
+        if sug or eat:
+            body = "".join(f'<div class="djn"><b>{esc(a)}</b><p>{esc(b)}</p></div>' for a, b in sug)
+            if eat: body += '<div class="albh">Où manger, selon le roadbook</div>' + "".join(f'<div class="djn"><b>{esc(a)}</b><p>{(esc(z) + " · ") if z else ""}{esc(w)}</p></div>' for a, z, w in eat)
+            out += f'<details class="albmore"><summary>Suggestions de visite du roadbook ({len(sug) + len(eat)})</summary>{body}</details>'
+        pg = rb.get("pages") or []
+        if pg: out += f'<p class="albsrc">Source : roadbook Allibert T7J40L, p. {", ".join(str(x) for x in pg)}.</p>'
+    for f, c in maps:
+        out += f'<figure class="mapfig albmap"><img src="{img(f, 1400, 64)}" alt="Plan Allibert" loading="lazy" data-zoom><figcaption>{esc(c)}. Toucher pour agrandir.</figcaption></figure>'
+    return f'<div class="callout c-alb" data-s="alb" data-title="Allibert, {esc(lab)}">{sh("alb", "Selon Allibert")}{out}</div>'
+
+def render_alb_info():
+    c = "".join(f'<div class="albc"><b>{esc(n)}</b><a href="{h}" class="pill">{ico("phone")}{esc(t)}</a><small>{esc(d)}</small></div>' for n, t, d, h in AL.CONTACTS)
+    a = "".join(f'<div class="albc"><b>{esc(n)}</b><a href="{h}" class="pill">{ico("phone")}{esc(t)}</a><small>{esc(d)}</small></div>' for n, t, d, h in AL.ASSISTANCE)
+    env = "".join(f"<li>{esc(x)}</li>" for x in AL.ENVELOPE)
+    pres = "".join(f'<tr><td>{esc(d)}</td><td>{esc(t)}<br><small>{esc(dd)}</small></td><td>{esc(a)}{("<br>→ " + esc(b)) if b else ""}</td></tr>' for d, t, a, b, dd in AL.PRESTATIONS)
+    car = AL.CAR
+    carh = f'<p><b>{esc(car["cat"])}</b>, réservation {esc(car["resa"])}.</p><p><b>Prise :</b> {esc(car["pickup"][0])}, {esc(car["pickup"][1])}, {esc(car["pickup"][2])} <a class="pill" href="{maps_url(car["pickup"][3])}" target="_blank" rel="noopener">{ico("pin")} Maps</a></p><p><b>Retour :</b> {esc(car["ret"][0])}, {esc(car["ret"][1])}, {esc(car["ret"][2])} <a class="pill" href="{maps_url(car["ret"][3])}" target="_blank" rel="noopener">{ico("pin")} Maps</a></p><p><b>À présenter :</b> {" ; ".join(esc(x) for x in car["docs"])}.</p>' + "".join(f"<p>{esc(x)}</p>" for x in car["notes"])
+    conf = "".join(f'<div class="djn"><b>{esc(a)}</b><p>{esc(b)}</p></div>' for a, b in AL.CONFLICTS)
+    hot = "".join(f'<tr><td>{esc(DATE_LABEL[k])}</td><td>{esc(E.HOTELS[E.HOTEL_BY_DATE[k][0]][E.HOTEL_BY_DATE[k][1]][0])}<br><small>{esc(v[6])}</small></td><td>{esc(v[0])}<br><small>{esc(v[1])}{(" · " + esc(v[2])) if v[2] else ""} · {esc(v[3])}</small></td><td><a href="tel:+81{v[4].replace("-", "")[1:]}">{esc(v[4])}</a></td></tr>' for k, v in AL.HOTEL_RESA.items() if k in E.HOTEL_BY_DATE and v[1])
+    out = f'''<div class="kicker">Dossier de l'agence</div><h1>Le dossier de voyage Allibert</h1><p class="intro">Reçu le 8 décembre 2026 : convocation, liste des hébergements, liste des prestations, liste des activités, roadbook, conseils pratiques, notice d'envoi des bagages et plans. Tout ce qui suit en vient ; les documents remis sur place font foi en cas de différence. Dossier {esc(AL.DOSSIER)}, départ {esc(AL.DEPART_REF)}.</p>
+<details class="sub c-albs" open data-s="info" data-title="Contacts Allibert"><summary>{shi("alb")}Contacts Allibert et assistance</summary><div class="albcs">{c}</div><div class="albh">Assistance de nos assurances (hors Allibert)</div><div class="albcs">{a}</div></details>
+<details class="sub c-albs" data-s="info" data-title="L'enveloppe remise à Haneda"><summary>{shi("alb")}L'enveloppe remise à Haneda</summary><ul>{env}</ul></details>
+<details class="sub c-albs" data-s="info" data-title="Toutes les prestations réservées"><summary>{shi("alb")}Toutes les prestations réservées, avec les horaires</summary><table class="tbl alb"><thead><tr><th>Date</th><th>Prestation</th><th>Horaire</th></tr></thead><tbody>{pres}</tbody></table><p class="note">Les horaires définitifs sont ceux imprimés sur les billets. Billets JR modifiables une fois gratuitement à un guichet JR.</p></details>
+<details class="sub c-albs" data-s="info" data-title="Hôtels : réservations"><summary>{shi("alb")}Hôtels : numéros de réservation, horaires, repas</summary><table class="tbl alb"><thead><tr><th>Nuit</th><th>Hôtel</th><th>Réservation</th><th>Tél.</th></tr></thead><tbody>{hot}</tbody></table><p class="note">Arriver avant 18 h dans les hébergements avec dîner (Fujiya, Urashima).</p></details>
+<details class="sub c-albs" data-s="info" data-title="Voiture de location"><summary>{shi("alb")}Voiture de location Toyota</summary><div class="rich">{carh}</div></details>
+<details class="sub c-albs" data-s="info" data-title="Écarts entre les documents"><summary>{shi("coince")}Écarts relevés entre les documents</summary>{conf}</details>'''
+    if AR:
+        def acc(items, title, key):
+            if not items: return ""
+            body = "".join(f'<details class="sub c-albs" data-s="info" data-title="{esc(t)}"><summary>{shi("alb")}{esc(t)}</summary><p>{esc(x)}</p><p class="albsrc">{esc(AR.SOURCES[key])}, p. {pg}.</p></details>' for t, x, pg in items)
+            return f'<div class="kicker">{esc(title)}</div>{body}'
+        out += acc(AR.RB_GENERAL, "Roadbook : informations générales", "rb")
+        out += acc(AR.CP_SECTIONS, "Conseils pratiques Allibert", "cp")
+        out += acc(AR.BG_SECTIONS, "Envoi des bagages", "bg")
+        out += acc(AR.TR_SECTIONS, "Tourisme responsable", "tr")
+    return out
 
 def render_dj_day(k):
     if DJ is None: return ""
@@ -283,7 +370,7 @@ def render_dj_chapter(key):
 
 def render_guide():
     if not G: return '<div class="pad"><p class="note">Adresses en préparation.</p></div>'
-    chips = "".join(f'<button class="fchip" data-k="{k}">{ico(SH[k])}{v[0]}</button>' for k, v in KINDS.items()) + (f'<button class="fchip djf" data-k="dj">{ico("book")}Direction Japon</button>' if DJ else "")
+    chips = "".join(f'<button class="fchip" data-k="{k}">{ico(SH[k])}{v[0]}</button>' for k, v in KINDS.items()) + (f'<button class="fchip djf" data-k="dj">{ico("book")}Direction Japon</button>' if DJ else "") + (f'<button class="fchip albf" data-k="alb">{ico("mountain")}Allibert</button>' if AR else "")
     out = f'''<div class="pad"><div class="kicker">LE GUIDE</div><h1>Adresses, étape par étape</h1><p class="intro">Restaurants, cafés, bains, boutiques photo et choses à voir, dans l'ordre du voyage. Chaque fiche ouvre Google Maps ; les horaires du Nouvel An sont donnés quand ils sont connus, sinon « inconnu » : vérifier la veille.</p>
 <div class="filters"><button class="fchip on" data-k="all">Tout</button>{chips}</div></div>'''
     for area in AREA_ORDER:
@@ -358,7 +445,9 @@ def render_lodging(ch):
 def render_checklist():
     out = ""
     n = 0
-    for page in (E.CHECK_PAGES if MODE == 'allibert' else A.CHECK_PAGES):
+    pages = list(AL.CHECK_PAGES) if MODE == 'allibert' else A.CHECK_PAGES
+    if MODE == 'allibert': pages = [[("A", "Dossier Allibert", "reçu le 8 décembre", AL.CHECK_ITEMS)]] + pages
+    for page in pages:
         for num, title, sub, items in page:
             rows = ""
             for dt, tt, detail, lvl in items:
@@ -368,7 +457,7 @@ def render_checklist():
                 rows += f'''<div class="ck" data-s="check" data-title="{esc(tt)}"><input type="checkbox" id="{cid}" data-ck="{cid}"><label for="{cid}" class="box"></label>
 <div class="ckb"><div class="ckh"><span class="when">{esc(dt)}</span> <span class="lvl {lv[1]}">{lv[0]}</span></div> <label for="{cid}" class="ckt">{esc(tt)}</label> <div class="ckd">{detail}</div></div></div>'''
             out += f'<section class="prio" id="prio-{num}"><h2><span class="pn">{num}</span>{esc(title)}<small>{esc(sub)}</small></h2>{rows}</section>'
-    CI = E.CHECK_INTRO if MODE == 'allibert' else A.CHECK_INTRO
+    CI = AL.CHECK_INTRO if MODE == 'allibert' else A.CHECK_INTRO
     blocks = "".join(f'<div class="warnbox"><b>{esc(a)}</b><p>{b}</p></div>' for a, b in CI['blocks'])
     return f'''<div class="pad"><div class="kicker">{esc(CI["kicker"])}</div><h1>{esc(CI["title"])}</h1><p class="intro">{CI["intro"]}</p>
 <div class="progress"><div class="bar"><div id="pbar"></div></div><div id="ptxt"></div></div>
@@ -426,7 +515,7 @@ def render_info():
 def render_tools():
     fields = "".join(f'<label class="pf"><span>{esc(l)}</span><textarea data-paper="{k}" rows="1" placeholder="…">{esc(v)}</textarea></label>' for k, l, v in E.PAPERS_FIELDS)
     phrases = "".join(f'<button class="ph" data-jp="{esc(j)}" data-fr="{esc(f)}" data-ro="{esc(r)}"><b>{esc(f)}</b><span class="pj">{esc(j)}</span><small>{esc(r)}</small></button>' for f, j, r in E.PHRASES)
-    numbers = "".join(f'<li><b>{esc(a)}</b><span>{esc(b)}</span></li>' for a, b in E.NUMBERS)
+    numbers = "".join(f'<li><b>{esc(a)}</b><span>{esc(b)}</span></li>' for a, b in AL.NUMBERS_EXTRA + E.NUMBERS)
     pack = "".join(f'<div class="ck mini"><input type="checkbox" id="pk{i}" data-ck="pack{i}"><label for="pk{i}" class="box"></label><label for="pk{i}" class="ckt">{esc(x)}</label></div>' for i, x in enumerate(E.PACK))
     morning = "".join(f'<div class="ck mini"><input type="checkbox" id="mo{i}" data-morning="m{i}"><label for="mo{i}" class="box"></label><label for="mo{i}" class="ckt">{esc(x)}</label></div>' for i, x in enumerate(E.MORNING))
     days = []
@@ -541,7 +630,7 @@ $$('#v-sleep .lodge').forEach(d=>add(d,'Dormir',d.dataset.title,'sleep'));
 $$('#v-guide .gc').forEach(d=>add(d,'Adresse · '+d.closest('.garea').querySelector('h2').firstChild.textContent,d.dataset.title,'guide'));
 $$('#v-voyage .night[data-s]').forEach(d=>add(d,'Hôtel',d.dataset.title,'voyage'));
 // filtres du guide
-$$('.fchip').forEach(b=>b.addEventListener('click',()=>{ $$('.fchip').forEach(x=>x.classList.toggle('on',x===b)); const k=b.dataset.k; $$('.gc').forEach(c=>c.classList.toggle('hidden',k!=='all'&&(k==='dj'?c.dataset.src!=='dj':c.dataset.k!==k))); $$('.zone').forEach(z=>{ let vis=false, n=z.nextElementSibling; while(n && !n.classList.contains('zone')){ if(n.classList.contains('gc') && !n.classList.contains('hidden')) vis=true; n=n.nextElementSibling; } z.classList.toggle('hidden',!vis); }); $$('.garea').forEach(a=>a.classList.toggle('hidden',!a.querySelector('.gc:not(.hidden)'))); }));
+$$('.fchip').forEach(b=>b.addEventListener('click',()=>{ $$('.fchip').forEach(x=>x.classList.toggle('on',x===b)); const k=b.dataset.k; $$('.gc').forEach(c=>c.classList.toggle('hidden',k!=='all'&&(k==='dj'||k==='alb'?c.dataset.src!==k:c.dataset.k!==k))); $$('.zone').forEach(z=>{ let vis=false, n=z.nextElementSibling; while(n && !n.classList.contains('zone')){ if(n.classList.contains('gc') && !n.classList.contains('hidden')) vis=true; n=n.nextElementSibling; } z.classList.toggle('hidden',!vis); }); $$('.garea').forEach(a=>a.classList.toggle('hidden',!a.querySelector('.gc:not(.hidden)'))); }));
 $$('#v-info details.sub[data-s]').forEach(d=>add(d,d.dataset.s==='mode'?'Mode d\'emploi':'Infos',d.dataset.title,'info'));
 let uid=0; idx.forEach(x=>{ if(!x.el.id) x.el.id='s'+(uid++); });
 const sbox=$('#search'), sin=$('#q'), res=$('#results');
@@ -712,7 +801,7 @@ def build():
 <section class="view" id="v-todo">{render_checklist()}</section>
 {'<section class="view" id="v-guide">' + render_guide() + '</section>' if MODE == 'allibert' else '<section class="view" id="v-sleep"><div class="pad"><div class="kicker">OÙ DORMIR</div><h1>Les hébergements, étape par étape</h1><p class="intro">Prix Booking du 1er novembre 2026 pour deux adultes aux dates du voyage ; chaque nom ouvre Booking aux bonnes dates. Toutes les adresses ont une salle de bain privée, sauf mention contraire.</p></div>' + lodgings + '</section>'}
 {'<section class="view" id="v-tools">' + render_tools() + '</section>' if MODE == 'allibert' else ''}
-<section class="view" id="v-info">{(render_maps() if MODE == 'allibert' else '')}{render_info()}</section>
+<section class="view" id="v-info">{('<div class="pad">' + render_alb_info() + '</div>' + render_maps()) if MODE == 'allibert' else ''}{render_info()}</section>
 {'' if MODE == 'allibert' else '<section class="view" id="v-maps">' + render_maps() + '</section>'}
 </main>
 <nav class="tabs"><button data-v="voyage" class="on"><span class="tk">旅</span><span class="tlab">Voyage</span></button>{'<button data-v="guide"><span class="tk">処</span><span class="tlab">Adresses</span></button>' if MODE == 'allibert' else '<button data-v="sleep"><span class="tk">宿</span><span class="tlab">Dormir</span></button>'}<button data-v="todo"><span class="tk">済</span><span class="tlab">À faire</span></button>{'<button data-v="tools"><span class="tk">具</span><span class="tlab">Outils</span></button>' if MODE == 'allibert' else ''}<button data-v="info"><span class="tk">案</span><span class="tlab">Infos</span></button>{'' if MODE == 'allibert' else '<button data-v="maps"><span class="tk">図</span><span class="tlab">Cartes</span></button>'}</nav>
@@ -729,7 +818,7 @@ def build():
 <div id="lb"><button id="lbClose" aria-label="Fermer">{ico("close")}</button><img alt=""><div class="hint">Faites défiler pour explorer la carte</div></div>
 <script>{JS}</script></body></html>'''
     if MODE == 'allibert':
-        for x, y in E.TEXT_FIXES: doc = doc.replace(x, y)
+        for x, y in E.TEXT_FIXES + AL.TEXT_FIXES: doc = doc.replace(x, y)
     doc = euros(doc).replace('{ICON180}', i180).replace('{ICON192}', i192).replace('{MANIFEST}', manifest_uri)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(doc)

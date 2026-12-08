@@ -52,12 +52,12 @@ SEG = {
     ("tokyo", "matsumoto"): ("train", ["kofu"]), ("matsumoto", "takayama"): ("bus", ["hirayu"]),
     ("takayama", "shirakawa"): ("bus", []), ("takayama", "nagoya"): ("train", ["gero"]), ("nagoya", "ise"): ("train", ["tsu"]),
     ("ise", "kawayu"): ("car", ["owase", "kumanoshi", "shingu"]), ("kawayu", "nachi"): ("car", ["shingu"]), ("nachi", "katsuura"): ("car", []),
-    ("katsuura", "koya"): ("car", ["shingu", "kawayu", "totsukawa", "gojo"]), ("koya", "kix"): ("car", ["hashimoto"]), ("kix", "osaka"): ("train", []),
+    ("katsuura", "koya"): ("car", ["shingu", "kawayu", "totsukawa", "gojo"]), ("koya", "osaka"): ("car", ["hashimoto"]),
     ("osaka", "kyoto"): ("train", []), ("kyoto", "nara"): ("train", []), ("kyoto", "tokyo"): ("train", ["nagoya", "hamamatsu", "shizuoka", "odawara"]),
     ("tokyo", "haneda"): ("train", []),
 }
 ROUTE = [("tokyo", "matsumoto"), ("matsumoto", "takayama"), ("takayama", "nagoya"), ("nagoya", "ise"), ("ise", "kawayu"), ("kawayu", "nachi"),
-         ("nachi", "katsuura"), ("katsuura", "koya"), ("koya", "kix"), ("kix", "osaka"), ("osaka", "kyoto"), ("kyoto", "tokyo")]
+         ("nachi", "katsuura"), ("katsuura", "koya"), ("koya", "osaka"), ("osaka", "kyoto"), ("kyoto", "tokyo")]
 SIDE = [("takayama", "shirakawa"), ("kyoto", "nara"), ("tokyo", "kamakura")]
 DASH = dict(train="", bus="7 5", car="2 5", plane="1 7", opt="4 5")
 MODE_FR = dict(train="train", bus="car (autocar)", car="voiture", plane="avion")
@@ -66,18 +66,18 @@ MODE_FR = dict(train="train", bus="car (autocar)", car="voiture", plane="avion")
 STAYS = [
     dict(n=1, key="tokyo", dates="27 → 30 déc.", nights=3, days=["2026-12-27", "2026-12-28", "2026-12-29"],
          come=("plane", "Vol AF274 Paris → Haneda, 13 h 35, puis 40 min de train"), side="option Kamakura le 29, 1 h de train"),
-    dict(n=2, key="matsumoto", dates="30 déc.", nights=1, days=["2026-12-30"], come=("train", "Azusa depuis Shinjuku, 2 h 40"), segs=[("tokyo", "matsumoto")]),
-    dict(n=3, key="takayama", dates="31 déc. → 2 janv.", nights=2, days=["2026-12-31", "2027-01-01"], come=("bus", "car par le col d'Abō, 2 h 30"),
+    dict(n=2, key="matsumoto", dates="30 déc.", nights=1, days=["2026-12-30"], come=("train", "Azusa 9, Shinjuku 9 h 00 → Matsumoto 11 h 39"), segs=[("tokyo", "matsumoto")]),
+    dict(n=3, key="takayama", dates="31 déc. → 2 janv.", nights=2, days=["2026-12-31", "2027-01-01"], come=("bus", "car Alpico, 9 h 55 → 12 h 28, par le col d'Abō"),
          segs=[("matsumoto", "takayama")], side="Shirakawa-gō le 1er janvier, car 50 min"),
-    dict(n=4, key="ise", dates="2 janv.", nights=1, days=["2027-01-02"], come=("train", "Hida jusqu'à Nagoya 2 h 20, puis Kintetsu 1 h 25"), segs=[("takayama", "nagoya"), ("nagoya", "ise")]),
-    dict(n=5, key="kawayu", dates="3 → 5 janv.", nights=2, days=["2027-01-03", "2027-01-04"], come=("car", "voiture par la côte (Owase, Kumano, Shingū), environ 4 h de route"), segs=[("ise", "kawayu")],
+    dict(n=4, key="ise", dates="2 janv.", nights=1, days=["2027-01-02"], come=("train", "Hida 6 à 9 h 36, Rapid Mie 9 à 12 h 37, Ise 14 h 05"), segs=[("takayama", "nagoya"), ("nagoya", "ise")]),
+    dict(n=5, key="kawayu", dates="3 → 5 janv.", nights=2, days=["2027-01-03", "2027-01-04"], come=("car", "voiture prise à 10 h à Ise, par la côte (Owase, Kumano, Shingū), environ 4 h"), segs=[("ise", "kawayu")],
          side="Kumano Kodo à pied le 4"),
     dict(n=6, key="katsuura", dates="5 janv.", nights=1, days=["2027-01-05"], come=("car", "voiture via Nachi et la cascade"), segs=[("kawayu", "nachi"), ("nachi", "katsuura")]),
-    dict(n=7, key="osaka", dates="6 janv.", nights=1, days=["2027-01-06"], come=("car", "voiture par Kōya-san, rendue à l'aéroport du Kansai, puis train 40 min"),
-         segs=[("katsuura", "koya"), ("koya", "kix"), ("kix", "osaka")]),
-    dict(n=8, key="kyoto", dates="7 → 9 janv.", nights=2, days=["2027-01-07", "2027-01-08"], come=("train", "train depuis Osaka, 15 à 30 min ; guide à l'hôtel à 10 h"), segs=[("osaka", "kyoto")],
+    dict(n=7, key="osaka", dates="6 janv.", nights=1, days=["2027-01-06"], come=("car", "voiture par Kōya-san, rendue à Namba (Osaka) avant 18 h"),
+         segs=[("katsuura", "koya"), ("koya", "osaka")]),
+    dict(n=8, key="kyoto", dates="7 → 9 janv.", nights=2, days=["2027-01-07", "2027-01-08"], come=("train", "métro puis JR depuis Osaka, 9 h 01 → 9 h 46 ; guide à l'hôtel à 10 h"), segs=[("osaka", "kyoto")],
          side="Nara le 8, 45 min de train"),
-    dict(n=9, key="tokyo", dates="9 → 10 janv.", nights=1, days=["2027-01-09", "2027-01-10"], come=("train", "Nozomi Kyoto → Tokyo, 2 h 15"), segs=[("kyoto", "tokyo")]),
+    dict(n=9, key="tokyo", dates="9 → 10 janv.", nights=1, days=["2027-01-09", "2027-01-10"], come=("train", "Nozomi 36, Kyoto 17 h 01 → Tokyo 19 h 15"), segs=[("kyoto", "tokyo")]),
 ]
 DEPART = "Vol de nuit AF279 Haneda → Paris le 10 janvier à 22 h 55, arrivée le 11 à 5 h 50"
 
@@ -94,7 +94,7 @@ DAYS = {
     "2027-01-03": dict(legs=[("ise", None), ("kawayu", "car")], night="kawayu", label="Naikū à l'aube, puis la voiture par la côte jusqu'à Kawayu Onsen"),
     "2027-01-04": dict(legs=[("kawayu", None)], night="kawayu", label="Kumano Kodo à pied autour de Hongū"),
     "2027-01-05": dict(legs=[("kawayu", None), ("nachi", "car"), ("katsuura", "car")], night="katsuura", label="Nachi et la cascade, puis la côte à Kii-Katsuura"),
-    "2027-01-06": dict(legs=[("katsuura", None), ("koya", "car"), ("kix", "car"), ("osaka", "train")], night="osaka", label="Kōya-san en voiture, voiture rendue à l'aéroport du Kansai, train vers Osaka"),
+    "2027-01-06": dict(legs=[("katsuura", None), ("koya", "car"), ("osaka", "car")], night="osaka", label="Kōya-san en voiture, puis Osaka ; voiture rendue à Namba avant 18 h"),
     "2027-01-07": dict(legs=[("osaka", None), ("kyoto", "train")], night="kyoto", label="Train vers Kyoto, journée guidée"),
     "2027-01-08": dict(legs=[("kyoto", None), ("nara", "train"), ("kyoto", "train")], night="kyoto", label="Aller et retour à Nara, 45 min de train"),
     "2027-01-09": dict(legs=[("kyoto", None), ("tokyo", "train")], night="tokyo", label="Nozomi vers Tokyo (2 h 15)"),
@@ -134,7 +134,7 @@ def overview_svg():
     x, y = pt("haneda")
     g += f'<path class="rt" data-to="1" d="M{x - 150},{y - 110} L{x},{y}" stroke-dasharray="{DASH["plane"]}"/>'
     # excursions et passages
-    for key in ("shirakawa", "nara", "kamakura", "koya", "nachi", "nagoya", "kix"):
+    for key in ("shirakawa", "nara", "kamakura", "koya", "nachi", "nagoya"):
         x, y = pt(key)
         g += f'<circle cx="{x}" cy="{y}" r="6" class="ex"/>' + label(key, 21, "lb lbs", short=True)
     # étapes numérotées (Tokyo : 1 et 9)
