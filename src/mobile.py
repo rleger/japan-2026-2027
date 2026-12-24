@@ -5,6 +5,7 @@ from datetime import date, timedelta
 from PIL import Image
 import content_a as A, content_b as B, content_c as C, content_d as D, content_e as E
 import daymaps as DM
+import content_meteo as MT
 try:
     import content_guide as G
 except ImportError:
@@ -45,6 +46,10 @@ FONTS = os.path.join(ROOT, "assets", "fonts")
 OUT = os.path.join(ROOT, "Japon_hiver_v7_mobile.html" if MODE != "allibert" else "Japon_hiver_guide_allibert.html")
 CHAPTERS = B.CHAPTERS + C.CHAPTERS
 GEN = "2 novembre 2026"
+if MODE == "allibert":
+    import content_maj as MAJ
+    MAJ.apply(A, C, E, AL, AR, DJ, G, DM, CHAPTERS)
+    GEN = MAJ.GEN
 
 # --- ressources inline ---------------------------------------------------------
 _img_cache = {}
@@ -164,6 +169,26 @@ def render_weather(k):
     if not links and k not in E.MOUNTAIN_DAYS and k in ("2026-12-26", "2027-01-11"): return ""
     return f'<div class="callout c-wx wx" data-lat="{pl[1]}" data-lon="{pl[2]}" data-date="{k}" data-place="{esc(pl[0])}">{sh("wx", "Météo et lumière · " + esc(pl[0]))}<div class="wxsun"></div><div class="wxbody"><small>Prévisions Open-Meteo quand le réseau est là (jusqu\'à 16 jours avant).</small></div>{extra}</div>'
 
+def wx_symbols():
+    return '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + "".join(f'<symbol id="wx-{n}" viewBox="0 0 24 24">{p}</symbol>' for n, p in MT.SYMBOLS.items()) + '</svg>'
+
+def wx_pic(k, temps=True):
+    """Pictogramme météo d'une journée (valeur de départ, remplacée par la prévision du jour quand il y a du réseau)."""
+    if MODE != 'allibert' or k not in MT.WX: return ""
+    icon, lo, hi, src = MT.WX[k]
+    pl = E.DAY_PLACE[k]
+    t = f'{MT.LABEL[icon]}, {lo} à {hi} °C, {"prévision" if src == "prev" else "normale de saison"}'
+    return f'<span class="wxp {src}" data-date="{k}" data-lat="{pl[1]}" data-lon="{pl[2]}" data-place="{esc(pl[0])}" title="{esc(pl[0])} : {t}"><svg viewBox="0 0 24 24" role="img" aria-label="{t}"><use href="#wx-{icon}"/></svg>{f"<span>{lo}° / {hi}°</span>" if temps else ""}</span>'
+
+def wx_cold(k):
+    if MODE != 'allibert' or k not in MT.COLD: return ""
+    lv, txt = MT.COLD[k]
+    return f'<span class="cold c{lv}"><svg class="i fl" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17"/></svg>{esc(txt)}</span>'
+
+def wx_row(k):
+    row = wx_pic(k) + wx_cold(k)
+    return f'<div class="wxl">{row}</div>' if row else ""
+
 def alb_tag(): return f'<span class="albtag">{ico("mountain")}{ALB}</span>'
 
 def render_night(k):
@@ -244,7 +269,7 @@ def render_day(ch, d):
         badge = f'<span class="dmst">{stay["n"]}</span>' if stay else ""
         dmap = f'<div class="dmapw"><div class="dmap" style="{dsty}">{dsvg}</div><p class="dmcap">{badge}{esc(DM.DAYS[k]["label"])}<a href="#" class="dmall" data-ov="1">Vue d\'ensemble</a></p></div>'
     return f'''<details class="day" id="d-{k}" data-date="{k}" data-s="day">
-<summary><div class="dnum">{d["num"]}</div><div class="dtt"><div class="dow">{esc(d["dow"])}</div><div class="ttl">{esc(d["title"])}{stars}</div><div class="heads">{head}</div></div>{ico("chev","chev")}</summary>
+<summary><div class="dnum">{d["num"]}</div><div class="dtt"><div class="dow">{esc(d["dow"])}</div><div class="ttl">{esc(d["title"])}{stars}</div><div class="heads">{head}</div>{wx_row(k)}</div>{ico("chev","chev")}</summary>
 <div class="dbody">{dmap}{photos}{secs}{render_alb_day(k)}{side}{render_dj_day(k)}{traj}{coince}{opts}{render_weather(k)}{render_night(k)}{render_day_addresses(date.fromisoformat(k))}</div></details>'''
 
 def render_strip(st):
@@ -298,6 +323,8 @@ def dj_src(g):
     return ""
 
 DATE_LABEL = {"2026-12-27": "27 déc.", "2026-12-28": "28 déc.", "2026-12-29": "29 déc.", "2026-12-30": "30 déc.", "2026-12-31": "31 déc.", "2027-01-01": "1er janv.", "2027-01-02": "2 janv.", "2027-01-03": "3 janv.", "2027-01-04": "4 janv.", "2027-01-05": "5 janv.", "2027-01-06": "6 janv.", "2027-01-07": "7 janv.", "2027-01-08": "8 janv.", "2027-01-09": "9 janv.", "2027-01-10": "10 janv.", "2027-01-11": "11 janv."}
+
+DATE_KEY = {v: k for k, v in DATE_LABEL.items()}
 
 def render_alb_day(k):
     """Encart Allibert de la journée : prestations réservées, plan du roadbook, suggestions, plans annexes."""
@@ -450,9 +477,12 @@ def render_checklist():
     for page in pages:
         for num, title, sub, items in page:
             rows = ""
-            for dt, tt, detail, lvl in items:
-                n += 1
-                cid = f"c{n}-{slug(tt)[:30]}"
+            for dt, tt, detail, lvl, *fixed in items:
+                # un identifiant fixe évite de décaler les coches déjà enregistrées sur les téléphones
+                if fixed: cid = fixed[0]
+                else:
+                    n += 1
+                    cid = f"c{n}-{slug(tt)[:30]}"
                 lv = LEVEL.get(lvl, ('', ''))
                 rows += f'''<div class="ck" data-s="check" data-title="{esc(tt)}"><input type="checkbox" id="{cid}" data-ck="{cid}"><label for="{cid}" class="box"></label>
 <div class="ckb"><div class="ckh"><span class="when">{esc(dt)}</span> <span class="lvl {lv[1]}">{lv[0]}</span></div> <label for="{cid}" class="ckt">{esc(tt)}</label> <div class="ckd">{detail}</div></div></div>'''
@@ -463,13 +493,15 @@ def render_checklist():
 <div class="progress"><div class="bar"><div id="pbar"></div></div><div id="ptxt"></div></div>
 <details class="sub c-coince"><summary>{shi("block")}Ce qui peut bloquer</summary>{blocks}</details></div>{out}'''
 
+WX_NOTE = ' <span class="wxnote">Météo : prévision Open-Meteo mise à jour à l\'ouverture quand il y a du réseau ; « ~ » signale une normale de saison, pas une prévision.</span>'
+
 def render_timeline():
     rows = ""
     for dt, title, night, chips, car in A.TIMELINE['rows']:
         ch = "".join(f'<span class="chip {k}">{ico(i)}{esc(t)}</span>' for i, t, k in chips)
         # cible : la journée correspondante
-        rows += f'<a class="tl{" car" if car else ""}" data-tl="{esc(dt)}"><div class="tld">{esc(dt)}</div><div class="tlb"><b>{esc(title)}</b><div class="chips">{ch}</div></div><div class="tln">{ico("bed")}{esc(night)}</div></a>'
-    return f'<section class="timeline pad" id="timeline"><div class="kicker">{esc(A.TIMELINE["kicker"])}</div><h1>{esc(A.TIMELINE["title"])}</h1><div class="tls">{rows}</div><p class="note">{esc(A.TIMELINE["legend_bp"]).capitalize()} sur fond sable.</p></section>'
+        rows += f'<a class="tl{" car" if car else ""}" data-tl="{esc(dt)}"><div class="tld">{esc(dt)}</div><div class="tlb"><b>{esc(title)}</b><div class="chips">{ch}</div>{wx_row(DATE_KEY.get(dt, ""))}</div><div class="tln">{ico("bed")}{esc(night)}</div></a>'
+    return f'<section class="timeline pad" id="timeline"><div class="kicker">{esc(A.TIMELINE["kicker"])}</div><h1>{esc(A.TIMELINE["title"])}</h1><div class="tls">{rows}</div><p class="note">{esc(A.TIMELINE["legend_bp"]).capitalize()} sur fond sable.{WX_NOTE if MODE == "allibert" else ""}</p></section>'
 
 def render_info_allibert():
     inc = "".join(f"<li>{x}</li>" for x in E.INCLUDED["yes"]); exc = "".join(f"<li>{x}</li>" for x in E.INCLUDED["no"])
@@ -540,6 +572,9 @@ def render_tools():
 <label class="sw"><input type="checkbox" id="bigText"> Grand texte</label><label class="sw">Code Papiers (4 chiffres, vide = aucun) <input type="password" inputmode="numeric" maxlength="4" id="pinSet" placeholder="····"></label><p class="note">Le code masque seulement l'affichage ; ce n'est pas un chiffrement.</p></details>
 </div>'''
 
+# étapes où la mention de froid vaut pour toute l'étape
+COLD_STAYS = {"2026-12-30", "2026-12-31", "2027-01-01", "2027-01-06"}
+
 def render_where():
     mico = dict(train="train", bus="bus", car="car", plane="plane")
     rows = ""
@@ -549,10 +584,11 @@ def render_where():
     for st in DM.STAYS:
         mode, how = st["come"]
         ref = E.HOTEL_BY_DATE.get(st["days"][0]); hotel = E.HOTELS[ref[0]][ref[1]][0] if ref else ""
-        chips = "".join(f'<button data-day="d-{k}" data-k="{k}">{nums.get(k, "")}</button>' for k in st["days"])
+        chips = "".join(f'<button data-day="d-{k}" data-k="{k}"><span>{nums.get(k, "")}</span>{wx_pic(k, False)}</button>' for k in st["days"])
+        cold = max((k for k in st["days"] if k in MT.COLD and k in COLD_STAYS), key=lambda k: MT.COLD[k][0], default="")
         side = f'<small class="sside">{ico("plus")}{esc(st["side"])}</small>' if st.get("side") else ""
         rows += f'<div class="pair"><div class="leg">{ico(mico[mode])}<span>{esc(how)}</span></div>'
-        rows += f'<div class="stay" data-n="{st["n"]}"><span class="sn">{st["n"]}</span><div class="sb"><div class="sl"><b>{esc(DM.P[st["key"]][0])}</b><span>{esc(st["dates"])} · {st["nights"]} nuit{"s" if st["nights"] > 1 else ""}</span></div><small class="sh2">{ico("bed")}{esc(hotel)}</small>{side}<div class="schips">{chips}</div></div></div></div>'
+        rows += f'<div class="stay" data-n="{st["n"]}"><span class="sn">{st["n"]}</span><div class="sb"><div class="sl"><b>{esc(DM.P[st["key"]][0])}</b><span>{esc(st["dates"])} · {st["nights"]} nuit{"s" if st["nights"] > 1 else ""}</span></div><small class="sh2">{ico("bed")}{esc(hotel)}</small>{side}{wx_cold(cold)}<div class="schips">{chips}</div></div></div></div>'
     rows += f'<div class="leg">{ico("plane")}<span>{esc(DM.DEPART)}</span></div>'
     legend = '<div class="ovleg"><span><i class="l-train"></i>train</span><span><i class="l-bus"></i>car</span><span><i class="l-car"></i>voiture</span><span><i class="l-ex"></i>excursion</span></div>'
     return f'<section class="where" id="where"><div class="whereh"><h2>Le voyage en un coup d\'œil</h2></div><div class="wgrid"><div class="wmap"><div class="dmap ov">{DM.overview_svg()}</div>{legend}</div><div class="stays">{rows}</div></div></section>'
@@ -570,7 +606,7 @@ def render_maps():
         if ch.get('plans'):
             p = ch['plans']
             out += f'<h2 class="mh">{esc(p["title"])}</h2>'
-            for f, c in (p['left'], p['right']):
+            for f, c in filter(None, (p['left'], p['right'])):
                 out += f'<figure class="mapfig"><img src="{img(f, 1400, 72)}" alt="Plan" loading="lazy" data-zoom><figcaption>{c}</figcaption></figure>'
     return out + '</div>'
 
@@ -734,8 +770,16 @@ const et=$('#expTxt'); if(et) et.addEventListener('click',()=>{ let out='Carnet 
 function sun(lat,lon,dateStr){ const d=new Date(dateStr+'T12:00:00+09:00'); const n=Math.floor((d-new Date(Date.UTC(d.getUTCFullYear(),0,1)))/864e5)+1; const r=Math.PI/180; const decl=23.44*r*Math.sin(r*(360/365)*(n-81)); const ha=Math.acos((Math.sin(-0.833*r)-Math.sin(lat*r)*Math.sin(decl))/(Math.cos(lat*r)*Math.cos(decl)))/r/15; const eot=9.87*Math.sin(2*r*(360/365)*(n-81))-7.53*Math.cos(r*(360/365)*(n-81))-1.5*Math.sin(r*(360/365)*(n-81)); const tz=lon>100?9:1; const solarNoon=12-lon/15+tz-eot/60; const f=h=>{ const hh=Math.floor(h), mm=Math.round((h-hh)*60); return hh+' h '+String(mm).padStart(2,'0'); }; return {rise:f(solarNoon-ha),set:f(solarNoon+ha)}; }
 $$('.wx').forEach(w=>{ const su=sun(+w.dataset.lat,+w.dataset.lon,w.dataset.date); w.querySelector('.wxsun').textContent='Lever '+su.rise+' · coucher '+su.set+' (heure locale)'; });
 // météo Open-Meteo (si réseau, 16 jours avant au plus)
-async function weather(w){ const d=w.dataset.date; const today=new Date(); const target=new Date(d+'T00:00:00'); const diff=(target-today)/864e5; if(diff>16||diff<-1) return; try{ const u='https://api.open-meteo.com/v1/forecast?latitude='+w.dataset.lat+'&longitude='+w.dataset.lon+'&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,weathercode&timezone=Asia%2FTokyo&start_date='+d+'&end_date='+d; const r=await fetch(u); const j=await r.json(); const dd=j.daily; const codes={0:'ciel clair',1:'peu nuageux',2:'nuageux',3:'couvert',45:'brouillard',48:'brouillard givrant',51:'bruine',53:'bruine',55:'bruine',61:'pluie faible',63:'pluie',65:'pluie forte',71:'neige faible',73:'neige',75:'neige forte',77:'grains de neige',80:'averses',81:'averses',82:'fortes averses',85:'averses de neige',86:'averses de neige',95:'orage'}; const b=w.querySelector('.wxbody'); b.innerHTML='<div class="wxrow"><b>'+Math.round(dd.temperature_2m_min[0])+'° / '+Math.round(dd.temperature_2m_max[0])+'°</b><span>'+(codes[dd.weathercode[0]]||'')+'</span><span>'+(dd.precipitation_sum[0]||0)+' mm'+(dd.snowfall_sum[0]?' · neige '+dd.snowfall_sum[0]+' cm':'')+'</span></div><small>Open-Meteo, prévision chargée '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</small>'; }catch(e){} }
-if(navigator.onLine) $$('.wx').forEach(weather);
+const wxTxt={0:'ciel clair',1:'peu nuageux',2:'nuageux',3:'couvert',45:'brouillard',48:'brouillard givrant',51:'bruine',53:'bruine',55:'bruine',56:'bruine verglaçante',57:'bruine verglaçante',61:'pluie faible',63:'pluie',65:'pluie forte',66:'pluie verglaçante',67:'pluie verglaçante',71:'neige faible',73:'neige',75:'neige forte',77:'grains de neige',80:'averses',81:'averses',82:'fortes averses',85:'averses de neige',86:'averses de neige',95:'orage',96:'orage',99:'orage'};
+const wxIcon=c=>c<=0?'sun':c<=2?'partly':c===3?'cloud':c<=48?'fog':(c>=71&&c<=77)||c===85||c===86?'snow':c>=95?'storm':'rain';
+function wxPaint(place,data,at){ const when=new Date(at).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ data.time.forEach((d,i)=>{ const lo=data.temperature_2m_min[i], hi=data.temperature_2m_max[i], c=data.weathercode[i]; if(lo==null||hi==null||c==null) return; const a=Math.round(lo), b=Math.round(hi), txt=wxTxt[c]||'';
+  $$('.wxp[data-date="'+d+'"][data-place="'+place+'"]').forEach(p=>{ const t=txt+', '+a+' à '+b+' °C, prévision du '+when; p.classList.remove('norm'); p.classList.add('prev'); p.title=place+' : '+t; p.querySelector('use').setAttribute('href','#wx-'+wxIcon(c)); p.querySelector('svg').setAttribute('aria-label',t); const s=p.querySelector('span'); if(s) s.textContent=a+'° / '+b+'°'; });
+  $$('.wx[data-date="'+d+'"][data-place="'+place+'"] .wxbody').forEach(z=>{ const sn=data.snowfall_sum[i]; z.innerHTML='<div class="wxrow"><b>'+a+'° / '+b+'°</b><span>'+txt+'</span><span>'+(data.precipitation_sum[i]||0)+' mm'+(sn?' · neige '+sn+' cm':'')+'</span></div><small>Open-Meteo, prévision du '+when+'</small>'; }); }); }
+// un appel par lieu ; la dernière prévision reçue est gardée pour le hors ligne
+async function wxLoad(){ const places={}; $$('.wxp,.wx').forEach(w=>{ places[w.dataset.place]=w.dataset; }); const cache=LS.get('jp7.wx',{});
+ await Promise.all(Object.keys(places).map(async n=>{ const c=cache[n]; if(c) wxPaint(n,c.d,c.at); if(!navigator.onLine||(c&&Date.now()-c.at<36e5)) return; try{ const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+places[n].lat+'&longitude='+places[n].lon+'&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,weathercode&timezone=Asia%2FTokyo&forecast_days=16'); if(!r.ok) return; const j=await r.json(); if(!j.daily) return; cache[n]={d:j.daily,at:Date.now()}; wxPaint(n,j.daily,cache[n].at); }catch(e){} })); LS.set('jp7.wx',cache); }
+wxLoad();
 // « Maintenant »
 const dayEls=$$('details.day');
 function parseTime(t){ const m=t.match(/(\d{1,2})\s*h\s*(\d{2})?/); if(!m) return null; return parseInt(m[1])*60+parseInt(m[2]||'0'); }
@@ -796,7 +840,7 @@ def build():
     doc = f'''<!doctype html><html lang="fr" data-theme="sable"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#fafaf9"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Japon"><link rel="apple-touch-icon" href="{{ICON180}}"><link rel="icon" href="{{ICON192}}"><link rel="manifest" href="{{MANIFEST}}">
 <script>(function(){{try{{if(JSON.parse(localStorage.getItem('jp7.big')||'false'))document.documentElement.classList.add('big')}}catch(e){{}}}})()</script>
-<title>Japon en hiver · {'guide Allibert' if MODE == 'allibert' else 'carnet v7'}</title><style>{css}</style></head><body>
+<title>Japon en hiver · {'guide Allibert' if MODE == 'allibert' else 'carnet v7'}</title><style>{css}</style></head><body>{wx_symbols()}
 <header class="top"><span class="kj">冬</span><div class="brand"><b>Japon en hiver</b><small>26 déc. → 11 janv. 2027</small></div><div class="jst" id="jst"><b>--:--</b><span>heure du Japon</span></div><button id="dnBtn" aria-label="Les jours du voyage">{ico("days")}</button><button id="cvBtn" aria-label="Convertisseur yens euros">{ico("yen")}</button><button id="refreshBtn" aria-label="Recharger la dernière version">{ico("refresh")}</button><button id="searchBtn" aria-label="Rechercher">{ico("search")}</button></header>
 <div class="search hidden" id="search"><div class="row"><input id="q" type="search" placeholder="Rechercher dans le carnet…" autocomplete="off"><button id="closeSearch" aria-label="Fermer">{ico("close")}</button></div></div>
 <div id="results" class="hidden"></div>

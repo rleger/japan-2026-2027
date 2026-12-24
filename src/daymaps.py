@@ -102,6 +102,9 @@ DAYS = {
     "2027-01-11": dict(legs=[("haneda", "plane")], night=None, label="Arrivée à Paris à 5 h 50, TGV vers Besançon"),
 }
 
+# excursions et passages marqués sur la vue d'ensemble
+EXCURSIONS = ("shirakawa", "nara", "kamakura", "koya", "nachi", "nagoya")
+
 def pt(key): _, la, lo = P[key]; return xy(la, lo)
 
 def poly(a, b):
@@ -134,7 +137,7 @@ def overview_svg():
     x, y = pt("haneda")
     g += f'<path class="rt" data-to="1" d="M{x - 150},{y - 110} L{x},{y}" stroke-dasharray="{DASH["plane"]}"/>'
     # excursions et passages
-    for key in ("shirakawa", "nara", "kamakura", "koya", "nachi", "nagoya"):
+    for key in EXCURSIONS:
         x, y = pt(key)
         g += f'<circle cx="{x}" cy="{y}" r="6" class="ex"/>' + label(key, 21, "lb lbs", short=True)
     # étapes numérotées (Tokyo : 1 et 9)
