@@ -412,3 +412,12 @@ details.sub.c-albs>summary{color:var(--ink)} details.sub.c-albs .albh{margin-top
 /* revue : cibles tactiles des petits accordéons, carte du jour plafonnée */
 details:not(.sub):not(.day)>summary{min-height:40px;display:flex;align-items:center}
 @media(min-width:900px){.dmapw .dmap{max-width:560px}}
+/* pictogrammes météo : couleur propre à chaque élément, « ~ » devant une normale de saison */
+.wxl{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s3);margin-top:var(--s1)}
+.wxp{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wxp svg{width:22px;height:22px;flex:none} .wxp.norm span::before{content:"~ ";color:var(--mute);font-weight:400}
+.ws{fill:#e3a008} .wr{fill:none;stroke:#e3a008;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round} .wc{fill:#93a1b1} .wd{fill:none;stroke:#2f74b5;stroke-width:1.8;stroke-linecap:round} .wf{fill:none;stroke:#2f9bd0;stroke-width:2.6;stroke-linecap:round}
+.cold{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:var(--r-md);font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:500;color:var(--f-bath);background:var(--f-bath-soft)} .cold .i{width:12px;height:12px;flex:none}
+.cold.c2{color:#fff;background:var(--f-bath)}
+.stay .cold{margin-top:var(--s1)} .schips button{display:inline-flex;align-items:center;gap:4px} .schips .wxp svg{width:20px;height:20px}
+.cold .fl path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}

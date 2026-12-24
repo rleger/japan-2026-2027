@@ -8,6 +8,8 @@ Guide de voyage personnel pour le programme sur-mesure Allibert Trekking (versio
 - `src/` : les sources Python qui génèrent le carnet et le guide (contenu dans `content_*.py`, adresses dans `content_guide.py`).
 - `assets/` : photos (Wikimedia Commons, crédits dans le carnet), cartes, polices, tuiles de relief GSI.
 
+- `src/content_maj.py` : mise à jour du 24 décembre 2026 (guide à Tokyo le 28, Kyoto à la place de Nara le 8, frise aux horaires du dossier Allibert) ; `src/content_meteo.py` : pictogrammes météo et mentions des endroits froids. Seul le guide mobile est à jour, le carnet PDF garde l'ancien programme.
+
 ## Regénérer
 
 ```
