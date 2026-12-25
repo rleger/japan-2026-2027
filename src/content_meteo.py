@@ -2,25 +2,33 @@
 """Pictogrammes météo du programme. Valeurs de départ, visibles hors ligne ; le guide les remplace par la prévision
 Open-Meteo dès qu'il y a du réseau.
 
-Sources : JMA, prévision à 7 jours (Tokyo, publiée le 23 déc. à 17 h ; Nagano/Matsumoto, le 24 à 11 h, heure du Japon)
-jusqu'au 31 décembre ; au-delà, normales de janvier 1991-2020 (JMA : Takayama, Shirakawa, Obata pour Ise, Shingū pour
-Kumano et Katsuura, Kōya-san, Kyoto, Tokyo)."""
+Source : Open-Meteo, prévision à 16 jours relevée le 25 décembre 2026 vers 9 h (heure de Paris). Le 10 janvier, hors
+prévision, garde la normale de janvier 1991-2020 (JMA, Tokyo)."""
 
 # date -> (pictogramme, min °C, max °C, "prev" ou "norm")
 WX = {
-    "2026-12-27": ("partly", 1, 8, "prev"), "2026-12-28": ("partly", 1, 10, "prev"), "2026-12-29": ("partly", 2, 12, "prev"),
-    "2026-12-30": ("cloud", -3, 4, "prev"),
-    "2026-12-31": ("snow", -5, 3, "norm"), "2027-01-01": ("snow", -4, 3, "norm"), "2027-01-02": ("partly", 0, 10, "norm"),
-    "2027-01-03": ("partly", 4, 12, "norm"), "2027-01-04": ("partly", 4, 12, "norm"), "2027-01-05": ("partly", 4, 12, "norm"),
-    "2027-01-06": ("cloud", -4, 3, "norm"), "2027-01-07": ("partly", 2, 9, "norm"), "2027-01-08": ("partly", 2, 9, "norm"),
-    "2027-01-09": ("partly", 2, 9, "norm"), "2027-01-10": ("partly", 1, 10, "norm"),
+    "2026-12-27": ("partly", 0, 7, "prev"),
+    "2026-12-28": ("sun", 0, 9, "prev"),
+    "2026-12-29": ("partly", 0, 10, "prev"),
+    "2026-12-30": ("fog", -4, 2, "prev"),
+    "2026-12-31": ("rain", -7, 8, "prev"),
+    "2027-01-01": ("snow", -6, 8, "prev"),
+    "2027-01-02": ("snow", 1, 7, "prev"),
+    "2027-01-03": ("partly", 1, 7, "prev"),
+    "2027-01-04": ("partly", -1, 9, "prev"),
+    "2027-01-05": ("partly", 2, 12, "prev"),
+    "2027-01-06": ("rain", -4, 5, "prev"),
+    "2027-01-07": ("partly", 0, 8, "prev"),
+    "2027-01-08": ("partly", -1, 7, "prev"),
+    "2027-01-09": ("snow", -1, 5, "prev"),
+    "2027-01-10": ("partly", 1, 10, "norm"),
 }
 # endroits plus froids que le reste du voyage : date -> (niveau, mention)
 COLD = {
-    "2026-12-30": (1, "Froid : gel la nuit"),
-    "2026-12-31": (2, "Grand froid : neige, -10 °C la nuit"),
-    "2027-01-01": (2, "Grand froid : neige, -10 °C la nuit"),
-    "2027-01-02": (1, "Matin glacial à Takayama"),
+    "2026-12-30": (1, "Froid : -4 °C la nuit"),
+    "2026-12-31": (2, "Grand froid : verglas, -7 °C la nuit"),
+    "2027-01-01": (2, "Grand froid : neige épaisse au sol"),
+    "2027-01-02": (2, "Forte neige à Takayama : vérifier le train"),
     "2027-01-04": (1, "Sentier gelé par endroits"),
     "2027-01-06": (1, "Kōya-san : froid, verglas possible"),
     "2027-01-08": (1, "Plus froid à Kurama"),

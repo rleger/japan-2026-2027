@@ -2,7 +2,7 @@
 """Mise à jour du 24 décembre 2026 (guide mobile, mode Allibert) : guide privé à Tokyo le 28, Nara remplacé par une
 deuxième journée à Kyoto, frise alignée sur les horaires du dossier Allibert. Le carnet PDF v7 garde l'ancien programme."""
 
-GEN = "24 décembre 2026"
+GEN = "25 décembre 2026"
 
 # ---------------------------------------------------------------- 28 décembre : journée guidée à Tokyo
 DAY28 = dict(
@@ -101,7 +101,7 @@ FIXES = [
     ("Kyoto, Nara, et une dernière journée à Tokyo", "Kyoto, et une dernière journée à Tokyo"),
     ("Okunoin, Fushimi Inari, Nara. Des étapes", "Okunoin, Fushimi Inari, Kurama. Des étapes"),
     ("Guide à Haneda le 27 à 19 h 55 ;", "Guide à Haneda le 27 à 19 h 55 ; guide à Tokyo le 28 (heure à confirmer) ;"),
-    ("guide version 7.2", "guide version 7.3, mise à jour du 24 décembre 2026"),
+    ("guide version 7.2", "guide version 7.3, mise à jour du 25 décembre 2026"),
 ]
 
 
@@ -124,6 +124,9 @@ def apply(A, C, E, AL, AR, DJ, G, DM, chapters):
     E.DAY_PLACE["2027-01-08"] = ("Kyoto", 35.00, 135.77)
     E.TEXT_FIXES.extend(FIXES)
     AL.CHECK_ITEMS.append(CHECK_NEW)
+    # prévision relevée le 25 décembre
+    AL.PRATIQUE_OVERRIDES[("alpes", "2")].insert(0, "<b>Forte neige prévue à Takayama dans la nuit du 1er au 2 et le 2</b> (15 à 20 cm selon la prévision du 25 décembre, encore incertaine). La veille au soir, demander à la gare ou à l'hôtel si le Hida 6 circule ; s'il est supprimé, appeler Takada Travel avant de quitter l'hôtel.")
+    AL.PRATIQUE_OVERRIDES[("alpes", "1<sup>er</sup>")].insert(0, "Prévision du 25 décembre : averses de neige ou de pluie, environ 40 cm de neige au sol au village. Veste imperméable, et vérifier le matin auprès de Nohi Bus que les cars circulent.")
     AR.RB_DAYS["2027-01-08"] = RB8
     AR.RB_DAYS["2026-12-28"]["plan"].insert(0, ("Notre choix", "Le roadbook laisse la journée libre ; nous la passons avec un guide. Les suggestions du roadbook ci-dessous peuvent servir de base au programme."))
     # magazine : notes et repères sur Nara retirés
