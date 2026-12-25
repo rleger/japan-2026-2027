@@ -573,7 +573,7 @@ def render_tools():
 </div>'''
 
 # étapes où la mention de froid vaut pour toute l'étape
-COLD_STAYS = {"2026-12-30", "2026-12-31", "2027-01-01", "2027-01-06"}
+COLD_STAYS = {"2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-06"}
 
 def render_where():
     mico = dict(train="train", bus="bus", car="car", plane="plane")
