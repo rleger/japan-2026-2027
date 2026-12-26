@@ -790,7 +790,7 @@ function renderNow(){ const nb=$('#nowBody'); if(!nb) return; const now=new Date
  let html='<p class="nowline"><b>'+day.querySelector('.dow').textContent.toLowerCase()+'</b> · '+day.querySelector('.ttl').textContent+'</p>';
  if(prev) html+='<div class="nowstep"><div class="tt">'+prev.t+'</div><div class="tb"><b>'+prev.b+'</b><small>'+prev.s+'</small></div></div>';
  if(next){ const dm=next.min-cur; html+='<div class="nowstep next"><div class="tt">'+next.t+'</div><div class="tb"><b>'+next.b+'</b><small>'+next.s+'</small><small>dans '+(dm>=60?Math.floor(dm/60)+' h '+String(dm%60).padStart(2,'0'):dm+' min')+'</small></div></div>'; } else html+='<p class="nowline">Plus rien de programmé aujourd\'hui.</p>';
- const night=day.querySelector('.night'); if(night){ html+='<p class="nowline">Ce soir : <b>'+night.querySelector('b').textContent+'</b></p><div class="links">'+night.querySelector('.links').innerHTML+'</div>'; }
+ const night=day.querySelector('.night'); if(night){ const nl=night.querySelector('.links'); html+='<p class="nowline">Ce soir : <b>'+night.querySelector('b').textContent+'</b></p>'+(nl?'<div class="links">'+nl.innerHTML+'</div>':''); }
  const wx=day.querySelector('.wx'); if(wx){ html+='<p class="nowline">'+wx.querySelector('.wxsun').textContent+'</p>'; }
  html+='<a class="btn ghost" href="#" data-open-day="'+day.id+'">Ouvrir la journée</a>';
  nb.innerHTML=html; nb.querySelector('[data-open-day]').addEventListener('click',e=>{ e.preventDefault(); day.open=true; day.scrollIntoView({block:'start'}); }); }

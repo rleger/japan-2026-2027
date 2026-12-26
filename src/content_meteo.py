@@ -2,35 +2,34 @@
 """Pictogrammes météo du programme. Valeurs de départ, visibles hors ligne ; le guide les remplace par la prévision
 Open-Meteo dès qu'il y a du réseau.
 
-Source : Open-Meteo, prévision à 16 jours relevée le 25 décembre 2026 vers 9 h (heure de Paris). Le 10 janvier, hors
-prévision, garde la normale de janvier 1991-2020 (JMA, Tokyo)."""
+Source : Open-Meteo, prévision à 16 jours relevée le 26 décembre 2026 vers 10 h (heure de Paris)."""
 
 # date -> (pictogramme, min °C, max °C, "prev" ou "norm")
 WX = {
-    "2026-12-27": ("partly", 0, 7, "prev"),
-    "2026-12-28": ("sun", 0, 9, "prev"),
-    "2026-12-29": ("partly", 0, 10, "prev"),
-    "2026-12-30": ("fog", -4, 2, "prev"),
-    "2026-12-31": ("rain", -7, 8, "prev"),
-    "2027-01-01": ("snow", -6, 8, "prev"),
-    "2027-01-02": ("snow", 1, 7, "prev"),
-    "2027-01-03": ("partly", 1, 7, "prev"),
+    "2026-12-27": ("partly", 0, 8, "prev"),
+    "2026-12-28": ("sun", 0, 10, "prev"),
+    "2026-12-29": ("partly", 2, 11, "prev"),
+    "2026-12-30": ("snow", -4, 2, "prev"),
+    "2026-12-31": ("rain", -8, 6, "prev"),
+    "2027-01-01": ("snow", -4, 8, "prev"),
+    "2027-01-02": ("partly", 0, 7, "prev"),
+    "2027-01-03": ("partly", 0, 5, "prev"),
     "2027-01-04": ("partly", -1, 9, "prev"),
-    "2027-01-05": ("partly", 2, 12, "prev"),
-    "2027-01-06": ("rain", -4, 5, "prev"),
-    "2027-01-07": ("partly", 0, 8, "prev"),
-    "2027-01-08": ("partly", -1, 7, "prev"),
-    "2027-01-09": ("snow", -1, 5, "prev"),
-    "2027-01-10": ("partly", 1, 10, "norm"),
+    "2027-01-05": ("cloud", 3, 13, "prev"),
+    "2027-01-06": ("cloud", -4, -1, "prev"),
+    "2027-01-07": ("cloud", -2, 8, "prev"),
+    "2027-01-08": ("cloud", -1, 10, "prev"),
+    "2027-01-09": ("cloud", -1, 7, "prev"),
+    "2027-01-10": ("cloud", 0, 9, "prev"),
 }
 # endroits plus froids que le reste du voyage : date -> (niveau, mention)
 COLD = {
-    "2026-12-30": (1, "Froid : -4 °C la nuit"),
-    "2026-12-31": (2, "Grand froid : verglas, -7 °C la nuit"),
+    "2026-12-30": (1, "Froid : -4 °C la nuit, un peu de neige"),
+    "2026-12-31": (2, "Grand froid : verglas, -8 °C la nuit"),
     "2027-01-01": (2, "Grand froid : neige épaisse au sol"),
-    "2027-01-02": (2, "Forte neige à Takayama : vérifier le train"),
+    "2027-01-02": (2, "Neige à Takayama : vérifier le train"),
     "2027-01-04": (1, "Sentier gelé par endroits"),
-    "2027-01-06": (1, "Kōya-san : froid, verglas possible"),
+    "2027-01-06": (2, "Kōya-san : gel toute la journée"),
     "2027-01-08": (1, "Plus froid à Kurama"),
 }
 LABEL = dict(sun="ciel clair", partly="soleil et nuages", cloud="nuageux", fog="brouillard", rain="pluie", snow="neige", storm="orage")
