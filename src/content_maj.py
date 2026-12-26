@@ -80,7 +80,7 @@ MOVE_TO_8 = ("Daitoku-ji", "Café Sarasa", "Kanei (", "Kazariya", "Aizenkōbō",
 # frise : horaires du dossier Allibert ; (titre, nuit, étiquettes)
 TIMELINE = {
     "28 déc.": ("Tokyo avec un guide", "Tokyo", [("people", "guide toute la journée", "t"), ("walk", "10 km environ", "w")]),
-    "30 déc.": ("Train pour les Alpes, Matsumoto", "Matsumoto", [("train", "Azusa 9 à 9 h 00, 2 h 39", "t"), ("walk", "château et vieille ville, 5 km", "w")]),
+    "30 déc.": ("Train pour les Alpes, Matsumoto", "Matsumoto", [("train", "Azusa 9 à 9 h 00, 2 h 39", "t"), ("walk", "douves du château et vieille ville, 5 km", "w")]),
     "31 déc.": ("Takayama, le réveillon", "Takayama", [("bus", "car à 9 h 55, 2 h 30", "t"), ("walk", "vieille ville, 5 km", "w")]),
     "1er janv.": ("Shirakawa-gō", "Takayama", [("bus", "cars à 9 h 35 et 14 h 00", "t"), ("walk", "village et point de vue, 4 km", "w")]),
     "2 janv.": ("Vers Ise", "Ise", [("train", "Hida 6 à 9 h 36, Rapid Mie à 12 h 37", "t"), ("walk", "Gekū, 3 km", "w")]),
@@ -94,6 +94,20 @@ TIMELINE = {
 
 CHECK_NEW = ("28 déc.", "Guide de Tokyo : confirmer le rendez-vous", "Heure, lieu, nom et téléphone du guide, durée, langue, prix et ce qui est compris. À noter dans Papiers avant de partir : ces informations ne sont pas encore dans ce guide.", "B", "c-maj-guide-tokyo")
 
+MATSUMOTO_PM = ("Arrivée à Matsumoto à 11 h 39, bagages au Dormy Inn (400 m, sortie est). Déjeuner de soba, puis le tour des douves du château noir : il est fermé du 29 au 31 décembre, jardin intérieur compris, "
+                "et se regarde de l'extérieur, avec le pont rouge et les Alpes derrière par temps clair. Ensuite le quartier des entrepôts blancs de Nakamachi et la ruelle Nawate-dōri le long de la rivière. "
+                "Le plan de ville Allibert est dans la fiche du jour.")
+
+KOYA_ROUTE = [
+    ("7 h 15", "Hotel Urashima → Kushimoto → Shirahama → Wakayama", "conseillé : bateau, puis route 42 et voies rapides de la côte", "3 h 30 à 4 h en tout", ""),
+    ("fin de matinée", "Wakayama → Katsuragi-Nishi → Kōya-san", "voie rapide Keinawa, puis route 480, montée de 800 m, verglas possible", "compris", ""),
+    ("ou bien", "Shingū → Hongū → Totsukawa → Gojō → Kōya-san", "route 168, seulement si elle est ouverte et sèche ; ne pas suivre un GPS qui proposerait la 371 par Ryūjin", "3 h 40 en tout", ""),
+]
+KOYA_CHOICE = ("<b>Choisir la route la veille au soir.</b> Par défaut, la côte (conseil du roadbook). La 168 seulement si elle est annoncée ouverte et sans gel : son col a été fermé pour verglas le 9 février 2026, "
+               "et un éboulement l'a coupée à Totsukawa du 29 juin au 22 août 2026, avec une circulation alternée ensuite. État à vérifier sur "
+               '<a href="https://www.vill.totsukawa.lg.jp/road_information/index.php">la page routes de Totsukawa</a> (en japonais) ou auprès de la réception de l\'hôtel. '
+               "Prévision du 26 décembre pour Kōya-san le 6 : temps sec, mais gel toute la journée (-4 à -1 °C).")
+
 FIXES = [
     ("Kyoto les 7 et 8 avec Nara", "Kyoto les 7 et 8"),
     ("(Kamakura le 29, Nara le 8)", "(Kamakura le 29, Kurama le 8)"),
@@ -101,6 +115,13 @@ FIXES = [
     ("Kyoto, Nara, et une dernière journée à Tokyo", "Kyoto, et une dernière journée à Tokyo"),
     ("Okunoin, Fushimi Inari, Nara. Des étapes", "Okunoin, Fushimi Inari, Kurama. Des étapes"),
     ("Guide à Haneda le 27 à 19 h 55 ;", "Guide à Haneda le 27 à 19 h 55 ; guide à Tokyo le 28 (heure à confirmer) ;"),
+    # Kōya-san le 6 : la côte d'abord (conseil du roadbook), la 168 seulement si elle est ouverte et sèche
+    ("Route 42 jusqu'à Shingū, puis la 168 remonte toute la vallée du Kumano, par Hongū, les gorges de Totsukawa et le pont suspendu de Tanize, jusqu'à Gojō ; voie rapide Keinawa (gratuite) jusqu'à Kudoyama, puis la route 480 monte à Kōya-san, 800 m plus haut. "
+     "Seul itinéraire d'hiver : la 371 par Ryūjin est fermée la nuit, exige des chaînes et était coupée par un éboulement en 2026.",
+     "Deux routes possibles. <b>Par la côte, conseillée par Allibert en hiver</b> : route 42 et voies rapides par Shirahama, Tanabe et Wakayama, puis voie rapide Keinawa jusqu'à la sortie Katsuragi-Nishi, 3 h 30 à 4 h. "
+     "<b>Par la vallée, plus belle mais plus risquée</b> : la 168 par Hongū et les gorges de Totsukawa jusqu'à Gojō, 3 h 40 en tout ; elle passe un col à 800 m, fermé pour verglas le 9 février 2026. "
+     "Dans les deux cas, la route 480 monte à Kōya-san, 800 m plus haut : elle peut être verglacée. Ne pas prendre la 371 par Ryūjin en hiver."),
+    ("départ vers Kōya par la 168 le 6", "départ vers Kōya le 6 par la côte, ou par la 168 si elle est ouverte et sèche"),
     ("guide version 7.2", "guide version 7.3, mise à jour du 26 décembre 2026"),
 ]
 
@@ -127,6 +148,15 @@ def apply(A, C, E, AL, AR, DJ, G, DM, chapters):
     # prévision relevée le 26 décembre
     AL.PRATIQUE_OVERRIDES[("alpes", "2")].insert(0, "<b>Neige prévue à Takayama dans la nuit du 1er au 2 et le 2</b> (environ 5 cm selon la prévision du 26 décembre ; celle de la veille en donnait 15 à 20, le chiffre reste donc incertain). La veille au soir, demander à la gare ou à l'hôtel si le Hida 6 circule ; s'il est supprimé, appeler Takada Travel avant de quitter l'hôtel.")
     AL.PRATIQUE_OVERRIDES[("alpes", "1<sup>er</sup>")].insert(0, "Prévision du 26 décembre : averses de neige ou de pluie, environ 40 cm de neige au sol au village. Veste imperméable, et vérifier le matin auprès de Nohi Bus que les cars circulent.")
+    # château de Matsumoto fermé du 29 au 31 décembre
+    AL.SECTION_OVERRIDES[("tokyo", "30")][1] = ("APRÈS-MIDI", MATSUMOTO_PM)
+    AL.TRAJET_OVERRIDES[("tokyo", "30")][3] = ("après-midi", "Tour des douves, Nakamachi, Nawate-dōri", "à pied depuis l'hôtel ; château vu de l'extérieur, fermé du 29 au 31 décembre", "3 h", "")
+    AL.PRATIQUE_OVERRIDES[("tokyo", "30")].insert(0, "<b>Le château de Matsumoto est fermé du 29 au 31 décembre</b>, donjon et jardin intérieur (Honmaru) compris. Le parc et les douves restent en accès libre : c'est de là que la vue est la plus belle.")
+    rb30 = AR.RB_DAYS["2026-12-30"]
+    rb30["warnings"] = ["Château fermé du 29 au 31 décembre, ce que le roadbook ne signale pas : le voir depuis les douves."] + [w for w in rb30["warnings"] if not w.startswith("Château :")]
+    # Kōya-san le 6 janvier : deux routes
+    AL.TRAJET_OVERRIDES[("koya", "6")][:3] = KOYA_ROUTE
+    AL.PRATIQUE_OVERRIDES[("koya", "6")].insert(0, KOYA_CHOICE)
     AR.RB_DAYS["2027-01-08"] = RB8
     AR.RB_DAYS["2026-12-28"]["plan"].insert(0, ("Notre choix", "Le roadbook laisse la journée libre ; nous la passons avec un guide. Les suggestions du roadbook ci-dessous peuvent servir de base au programme."))
     # magazine : notes et repères sur Nara retirés
