@@ -182,3 +182,4 @@ def apply(A, C, E, AL, AR, DJ, G, DM, chapters):
     # journée du 29 décembre (écrite le matin même)
     import content_29, content_meteo
     content_29.apply(days, A, AR, G, DM, content_meteo.WX)
+    content_29.apply9(days, A, AL)
