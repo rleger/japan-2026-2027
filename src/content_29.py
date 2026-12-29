@@ -117,7 +117,7 @@ DAY29 = dict(
         "S'il faut couper : garder Tsukiji, le Sensō-ji, le carrefour de Shibuya et Golden Gai ; sauter Ameyoko en premier.",
         "Espèces : 10 000 yens (57 €) chacun suffisent pour la journée hors dîner ; distributeurs dans tous les 7-Eleven.",
     ],
-    table="Brunch debout au marché de Tsukiji : omelette en brochette, huîtres, thon rouge, daifuku à la fraise. Le soir, sushi sur tapis roulant chez Ginza Onodera, à Omotesandō. Sushi Yuuji, le comptoir conseillé par le guide, est complet jusqu'au 8 janvier : à réserver pour le samedi 9 au soir (menu à 19 500 yens, 110 €), si un créneau vers 20 h 30 existe.",
+    table="Brunch debout au marché de Tsukiji : omelette en brochette, huîtres, thon rouge, daifuku à la fraise. Le soir, sushi sur tapis roulant chez Ginza Onodera, à Omotesandō. Sushi Yuuji, le comptoir conseillé par le guide, était complet : il est réservé pour le samedi 9 janvier à 20 h 30.",
     repere="Pendant 83 ans, jusqu'en 2018, Tsukiji fut le plus grand marché au poisson du monde. Les grossistes sont partis à Toyosu, les échoppes du marché extérieur sont restées et nourrissent toujours les restaurants du quartier de Ginza.",
     trajet=[
         ("10 h 00", "Hôtel → Tsukiji", "métro Hibiya depuis Akihabara, direction Naka-Meguro, 5 arrêts, sortie 1", "15 min", "L"),
@@ -140,8 +140,8 @@ ADDR = [
          address="4-16-2 Tsukiji, Chūō-ku, Tokyo ; métro Tsukiji (Hibiya, sortie 1) ou Tsukijishijō (Ōedo)", website="https://www.tsukiji.or.jp/", maps="築地場外市場", hours="Tous les magasins ouverts du 25 au 30 décembre 2026, dès 6 h environ ; la plupart ferment vers 14 h", booking="sans réservation", day="29 déc.", source="https://www.tsukiji.or.jp/info/2026/11/p14408/"),
     dict(kind="manger", name="Kaiten Sushi Ginza Onodera, maison mère (廻転鮨 銀座おのでら 本店)", area="Tokyo", zone="Omotesandō", what="Adresse du guide du 28 : sushi sur tapis roulant haut de gamme d'une grande maison de Ginza. Thon rouge maigre, mi-gras et gras, Saint-Jacques, oursin selon l'arrivage. 4 000 à 8 000 yens (23 à 45 €) par personne. Ticket numéroté à l'entrée.",
          address="5-1-6 Jingūmae, Shibuya-ku (Il Palazzino Omotesandō, rez-de-chaussée) ; métro Omotesandō, sortie A1", website="https://onodera-group.com/kaitensushi-ginza/", maps="廻転鮨 銀座おのでら 本店", hours="10:30 à 22:30, dernière entrée 21:30, parfois plus tôt ; horaires du 29 décembre non confirmés", booking="sans réservation", day="29 déc. (soir) ; 9 ou 10 janv.", source="https://tabelog.com/en/tokyo/A1306/A130602/13264172/"),
-    dict(kind="manger", name="Sushi Yuuji (鮨 侑じ)", area="Tokyo", zone="Ebisu", what="Le comptoir préféré du guide du 28, en sous-sol, quelques places. Menu du soir à 19 500 yens (110 €) ; formule à 9 800 yens (55 €) avec arrivée à 17 h 30 et départ à 19 h. Complet jusqu'au 8 janvier : à réserver pour le samedi 9 au soir.",
-         address="4-11-9 Ebisu, Shibuya-ku (Cuore Ebisu, sous-sol), à 7 min de la gare d'Ebisu", website="https://www.tablecheck.com/en/sushi-yuji", maps="鮨 侑じ 恵比寿", hours="Lundi au samedi 17:30 à 23:00, fermé le dimanche ; fêtes de fin d'année non vérifiées", booking="réservation indispensable, TableCheck ou 03-6277-0276", day="9 janv. (soir)", source="https://www.tablecheck.com/en/sushi-yuji"),
+    dict(kind="manger", name="Sushi Yuuji (鮨 侑じ)", area="Tokyo", zone="Ebisu", what="Le comptoir préféré du guide du 28, en sous-sol, quelques places. Menu du soir à 19 500 yens (110 €) ; formule à 9 800 yens (55 €) avec arrivée à 17 h 30 et départ à 19 h. <b>Réservé le samedi 9 janvier à 20 h 30, 2 personnes, confirmation Q4WWPX, au nom de Romain LEGER.</b>",
+         address="4-11-9 Ebisu, Shibuya-ku (Cuore Ebisu, sous-sol), à 7 min de la gare d'Ebisu", website="https://www.tablecheck.com/en/sushi-yuji", maps="鮨 侑じ 恵比寿", hours="Lundi au samedi 17:30 à 23:00, fermé le dimanche ; fêtes de fin d'année non vérifiées", booking="réservé : 9 janvier, 20 h 30, confirmation Q4WWPX (TableCheck) ; téléphone 03-6277-0276", day="9 janv. (soir)", source="https://www.tablecheck.com/en/sushi-yuji"),
     dict(kind="voir", name="Golden Gai (新宿ゴールデン街)", area="Tokyo", zone="Shinjuku", what="Six ruelles et environ 200 bars de quelques tabourets dans des baraques d'après-guerre. Droit d'entrée fréquent (500 à 1 500 yens) : choisir les bars qui affichent leurs prix. Pas de photo des gens.",
          address="1-1 Kabukichō, Shinjuku-ku, à 7 min de la sortie Est de Shinjuku", website="", maps="新宿ゴールデン街", hours="La plupart des bars ouvrent vers 19:00 ou 20:00 ; ouvertures de fin d'année non vérifiées", booking="sans réservation", day="29 déc. (soir)", source=""),
     dict(kind="boutique", name="Disk Union Shinjuku Jazz (ディスクユニオン 新宿ジャズ館)", area="Tokyo", zone="Shinjuku", what="La référence du vinyle de jazz à Tokyo, neuf et occasion, avec les pressages japonais. Pour les disques à rapporter : repérage le 29, achat plutôt le 10 janvier.",
@@ -151,6 +151,44 @@ ADDR = [
 ]
 
 TIMELINE_ROW = ("Tsukiji, Asakusa, Shibuya, Shinjuku", "Tokyo", [("walk", "8 à 10 km", "w"), ("train", "métro et JR", "t")])
+
+
+# ---------------------------------------------------------------- 9 janvier : dîner réservé chez Sushi Yuuji
+YUUJI = m("Sushi Yuuji", "鮨 侑じ 恵比寿")
+J9_PM = ("Marché de Nishiki et Teramachi pour les derniers achats (papeterie, couteaux, thé), déjeuner sur place. Les valises ne sont plus avec nous : parties d'Osaka le 6 au soir ou le 7 au matin, "
+         "elles attendent à l'hôtel de Tokyo. Reprendre le sac de journée à l'hôtel de Kyoto vers 15 h 30, gare de Kyoto à 16 h 30 : le quai des Nozomi vers Tokyo est au 2e étage, côté Hachijō. "
+         "Ne pas trop manger dans le train : le dîner est à 20 h 30.")
+J9_SOIR = ("Arrivée à Tokyo à 19 h 15. Mitsui Garden Jingūgaien (face au stade national) vers 19 h 50 : enregistrement rapide, on dépose le sac de journée, les valises sont déjà là. "
+           "Vers 20 h 00, taxi pour Ebisu, environ 15 min (estimation : 2 000 à 2 500 yens, 11 à 14 €). " + BR + BR +
+           "<b>20 h 30 : dîner chez " + YUUJI + "</b> (鮨 侑じ), 4-11-9 Ebisu, immeuble Cuore Ebisu, au sous-sol. Réservation confirmée, n° <b>Q4WWPX</b>, 2 personnes, au nom de Romain LEGER. "
+           "Comptoir de quelques places : le chef compose le repas selon l'arrivage, sushis et petites assiettes, menu du soir à 19 500 yens (110 €) par personne, saké ou vin en plus. Compter 2 h. "
+           + go("Itinéraire vers le restaurant", "鮨 侑じ 恵比寿") + "." + BR + BR +
+           "Retour à l'hôtel en taxi (15 min) ou en train : Yamanote d'Ebisu à Yoyogi, puis une station de ligne Chūō-Sōbu jusqu'à Sendagaya, 25 à 30 min.")
+J9_TRAJET = [
+    ("vers 19 h 50", "Mitsui Garden Jingūgaien", "enregistrement, sac de journée déposé ; les valises envoyées d'Osaka sont à la réception", "10 min", ""),
+    ("vers 20 h 00", "Hôtel → Ebisu", "taxi, environ 15 min ; en train (Sendagaya → Yoyogi → Ebisu) 25 à 30 min, arrivée juste à l'heure", "15 min", "L"),
+    ("20 h 30", "Dîner chez Sushi Yuuji", "4-11-9 Ebisu, sous-sol de l'immeuble Cuore Ebisu ; réservation Q4WWPX, 2 personnes", "2 h", "O"),
+]
+J9_PRAT = ["<b>Dîner réservé à 20 h 30 chez Sushi Yuuji, à Ebisu</b> : confirmation Q4WWPX, 2 personnes, au nom de Romain LEGER, téléphone 03-6277-0276. Train en retard de plus de 20 min : appeler le restaurant (ou faire appeler l'hôtel) pour prévenir ; conditions d'annulation à relire sur le message de TableCheck.",
+           "Les valises voyagent sans nous : confiées à la réception de l'hôtel d'Osaka le 6 au soir ou le 7 au matin pour le Mitsui Garden Jingūgaien de Tokyo. Dans le shinkansen, seulement le sac des deux nuits de Kyoto."]
+J6_VALISES = "<b>Valises : les envoyer d'Osaka à Tokyo.</b> Le 6 au soir ou le 7 au matin, les confier à la réception du Gate Hotel pour le Mitsui Garden Hotel Jingūgaien Tokyo Premier (nuit du 9), en demandant une livraison au plus tard le 9 ; garder le reçu. Garder un petit sac pour les deux nuits de Kyoto. Le dîner du 9 à Tokyo (20 h 30) suppose d'arriver sans valises."
+CHECK_J9 = ("9 janv.", "Dîner chez Sushi Yuuji à 20 h 30 (réservé)", "Ebisu, 4-11-9, sous-sol de l'immeuble Cuore Ebisu ; confirmation Q4WWPX, 2 personnes. Arrivée du Nozomi à 19 h 15, sac déposé à l'hôtel, puis taxi vers 20 h.", "I")
+
+
+def apply9(days, A, AL):
+    k = ("retour", "9")
+    days[k]["table"] = "Ekiben léger dans le train ; le soir, omakase au comptoir de Sushi Yuuji, à Ebisu, réservé à 20 h 30."
+    AL.HEAD_OVERRIDES[k] = AL.HEAD_OVERRIDES[k][:2] + [("DÎNER", "Sushi Yuuji, Ebisu, 20 h 30, réservé"), ("NUIT", "Tokyo")]
+    secs = AL.SECTION_OVERRIDES[k]
+    AL.SECTION_OVERRIDES[k] = [secs[0], ("APRÈS-MIDI", J9_PM), ("SOIR", J9_SOIR)]
+    tr = AL.TRAJET_OVERRIDES[k]
+    tr[2] = ("vers 15 h 30", "Nishiki → gare de Kyoto", "métro Karasuma, 5 min ; sac de journée repris à l'hôtel (500 m de la sortie centrale), les valises sont déjà à Tokyo", "20 min", "L")
+    AL.TRAJET_OVERRIDES[k] = tr + J9_TRAJET
+    pr = AL.PRATIQUE_OVERRIDES[k]
+    AL.PRATIQUE_OVERRIDES[k] = J9_PRAT + [pr[0]]
+    AL.PRATIQUE_OVERRIDES[("koya", "6")].insert(1, J6_VALISES)
+    AL.CHECK_ITEMS.append(CHECK_J9)
+    A.TIMELINE["rows"] = [(r[0], "Kyoto, shinkansen, dîner à Ebisu") + tuple(r[2:]) if r[0] == "9 janv." else r for r in A.TIMELINE["rows"]]
 
 
 def apply(days, A, AR, G, DM, WX):
