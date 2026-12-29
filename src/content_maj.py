@@ -2,7 +2,7 @@
 """Mise à jour du 24 décembre 2026 (guide mobile, mode Allibert) : guide privé à Tokyo le 28, Nara remplacé par une
 deuxième journée à Kyoto, frise alignée sur les horaires du dossier Allibert. Le carnet PDF v7 garde l'ancien programme."""
 
-GEN = "26 décembre 2026"
+GEN = "29 décembre 2026"
 
 # ---------------------------------------------------------------- 28 décembre : journée guidée à Tokyo
 DAY28 = dict(
@@ -179,3 +179,6 @@ def apply(A, C, E, AL, AR, DJ, G, DM, chapters):
         if s["n"] == 1: s["side"] = "guide le 28 ; option Kamakura le 29"
     DM.DAYS["2027-01-08"] = dict(legs=[("kyoto", None)], night="kyoto", label="Kyoto : Kurama et Kibune, puis Nishijin")
     DM.DAYS["2026-12-28"]["label"] = "Tokyo, journée avec un guide"
+    # journée du 29 décembre (écrite le matin même)
+    import content_29, content_meteo
+    content_29.apply(days, A, AR, G, DM, content_meteo.WX)
