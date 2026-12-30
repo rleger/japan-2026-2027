@@ -2,7 +2,9 @@
 """Mise à jour du 24 décembre 2026 (guide mobile, mode Allibert) : guide privé à Tokyo le 28, Nara remplacé par une
 deuxième journée à Kyoto, frise alignée sur les horaires du dossier Allibert. Le carnet PDF v7 garde l'ancien programme."""
 
-GEN = "29 décembre 2026"
+import content_meteo as MT
+
+GEN = MT.RELEVE
 
 # ---------------------------------------------------------------- 28 décembre : journée guidée à Tokyo
 DAY28 = dict(
@@ -105,8 +107,7 @@ KOYA_ROUTE = [
 ]
 KOYA_CHOICE = ("<b>Choisir la route la veille au soir.</b> Par défaut, la côte (conseil du roadbook). La 168 seulement si elle est annoncée ouverte et sans gel : son col a été fermé pour verglas le 9 février 2026, "
                "et un éboulement l'a coupée à Totsukawa du 29 juin au 22 août 2026, avec une circulation alternée ensuite. État à vérifier sur "
-               '<a href="https://www.vill.totsukawa.lg.jp/road_information/index.php">la page routes de Totsukawa</a> (en japonais) ou auprès de la réception de l\'hôtel. '
-               "Prévision du 26 décembre pour Kōya-san le 6 : temps sec, mais gel toute la journée (-4 à -1 °C).")
+               '<a href="https://www.vill.totsukawa.lg.jp/road_information/index.php">la page routes de Totsukawa</a> (en japonais) ou auprès de la réception de l\'hôtel. ')
 
 FIXES = [
     ("Kyoto les 7 et 8 avec Nara", "Kyoto les 7 et 8"),
@@ -122,7 +123,7 @@ FIXES = [
      "<b>Par la vallée, plus belle mais plus risquée</b> : la 168 par Hongū et les gorges de Totsukawa jusqu'à Gojō, 3 h 40 en tout ; elle passe un col à 800 m, fermé pour verglas le 9 février 2026. "
      "Dans les deux cas, la route 480 monte à Kōya-san, 800 m plus haut : elle peut être verglacée. Ne pas prendre la 371 par Ryūjin en hiver."),
     ("départ vers Kōya par la 168 le 6", "départ vers Kōya le 6 par la côte, ou par la 168 si elle est ouverte et sèche"),
-    ("guide version 7.2", "guide version 7.3, mise à jour du 26 décembre 2026"),
+    ("guide version 7.2", f"guide version 7.3, mise à jour du {MT.RELEVE}"),
 ]
 
 
@@ -145,9 +146,6 @@ def apply(A, C, E, AL, AR, DJ, G, DM, chapters):
     E.DAY_PLACE["2027-01-08"] = ("Kyoto", 35.00, 135.77)
     E.TEXT_FIXES.extend(FIXES)
     AL.CHECK_ITEMS.append(CHECK_NEW)
-    # prévision relevée le 26 décembre
-    AL.PRATIQUE_OVERRIDES[("alpes", "2")].insert(0, "<b>Neige prévue à Takayama dans la nuit du 1er au 2 et le 2</b> (environ 5 cm selon la prévision du 26 décembre ; celle de la veille en donnait 15 à 20, le chiffre reste donc incertain). La veille au soir, demander à la gare ou à l'hôtel si le Hida 6 circule ; s'il est supprimé, appeler Takada Travel avant de quitter l'hôtel.")
-    AL.PRATIQUE_OVERRIDES[("alpes", "1<sup>er</sup>")].insert(0, "Prévision du 26 décembre : averses de neige ou de pluie, environ 40 cm de neige au sol au village. Veste imperméable, et vérifier le matin auprès de Nohi Bus que les cars circulent.")
     # château de Matsumoto fermé du 29 au 31 décembre
     AL.SECTION_OVERRIDES[("tokyo", "30")][1] = ("APRÈS-MIDI", MATSUMOTO_PM)
     AL.TRAJET_OVERRIDES[("tokyo", "30")][3] = ("après-midi", "Tour des douves, Nakamachi, Nawate-dōri", "à pied depuis l'hôtel ; château vu de l'extérieur, fermé du 29 au 31 décembre", "3 h", "")
@@ -157,6 +155,9 @@ def apply(A, C, E, AL, AR, DJ, G, DM, chapters):
     # Kōya-san le 6 janvier : deux routes
     AL.TRAJET_OVERRIDES[("koya", "6")][:3] = KOYA_ROUTE
     AL.PRATIQUE_OVERRIDES[("koya", "6")].insert(0, KOYA_CHOICE)
+    # consignes de la prévision du jour
+    for day, note in MT.NOTES.items():
+        AL.PRATIQUE_OVERRIDES[day].insert(0, f"{note} (Prévision du {MT.RELEVE.rsplit(' ', 1)[0]}.)")
     AR.RB_DAYS["2027-01-08"] = RB8
     AR.RB_DAYS["2026-12-28"]["plan"].insert(0, ("Notre choix", "Le roadbook laisse la journée libre ; nous la passons avec un guide. Les suggestions du roadbook ci-dessous peuvent servir de base au programme."))
     # magazine : notes et repères sur Nara retirés
