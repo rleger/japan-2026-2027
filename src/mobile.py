@@ -546,7 +546,10 @@ def render_info():
 
 def render_tools():
     fields = "".join(f'<label class="pf"><span>{esc(l)}</span><textarea data-paper="{k}" rows="1" placeholder="…">{esc(v)}</textarea></label>' for k, l, v in E.PAPERS_FIELDS)
-    phrases = "".join(f'<button class="ph" data-jp="{esc(j)}" data-fr="{esc(f)}" data-ro="{esc(r)}"><b>{esc(f)}</b><span class="pj">{esc(j)}</span><small>{esc(r)}</small></button>' for f, j, r in E.PHRASES)
+    def phrase(f, j, r, p):
+        say = f'<small class="pp">« {esc(p)} »</small>' if p else ""
+        return f'<button class="ph" data-jp="{esc(j)}" data-fr="{esc(f)}" data-ro="{esc(r)}" data-pp="{esc(p)}"><b>{esc(f)}</b><span class="pj">{esc(j)}</span><small>{esc(r)}</small>{say}</button>'
+    phrases = "".join(f'<div class="lbl">{esc(t)}</div><div class="phrases">{"".join(phrase(*x) for x in rows)}</div>' for t, rows in E.PHRASES)
     numbers = "".join(f'<li><b>{esc(a)}</b><span>{esc(b)}</span></li>' for a, b in AL.NUMBERS_EXTRA + E.NUMBERS)
     pack = "".join(f'<div class="ck mini"><input type="checkbox" id="pk{i}" data-ck="pack{i}"><label for="pk{i}" class="box"></label><label for="pk{i}" class="ckt">{esc(x)}</label></div>' for i, x in enumerate(E.PACK))
     morning = "".join(f'<div class="ck mini"><input type="checkbox" id="mo{i}" data-morning="m{i}"><label for="mo{i}" class="box"></label><label for="mo{i}" class="ckt">{esc(x)}</label></div>' for i, x in enumerate(E.MORNING))
@@ -562,7 +565,7 @@ def render_tools():
 <div class="lbl">Documents (PDF, photos de passeports, vouchers)</div><div class="files" id="fileList"></div><label class="btn ghost small">{ico("ext")} Ajouter un document <input type="file" id="fileAdd" multiple accept="application/pdf,image/*" hidden></label><p class="note">Les fichiers sont gardés dans la base locale du navigateur (IndexedDB) et s'ouvrent hors ligne. Garder aussi les originaux dans Fichiers ou Mail.</p></details>
 <details class="sub tool"><summary>{shi("conv")}Convertisseur</summary><div class="conv"><label>Yens <input type="number" inputmode="numeric" id="cvY" placeholder="1 000"></label><label>Euros <input type="number" inputmode="decimal" id="cvE" placeholder="5,7"></label></div><label class="rate">Taux : 1 € = <input type="number" inputmode="decimal" id="cvRate" value="175"> yens <small>(à régler à l'arrivée, il est mémorisé)</small></label>
 <div class="quick" id="cvQuick"></div></details>
-<details class="sub tool"><summary>{shi("phrases")}Phrases à montrer</summary><p class="note">Toucher une phrase pour l'afficher en grand, à montrer.</p><div class="phrases">{phrases}</div></details>
+<details class="sub tool" id="t-phrases"><summary>{shi("phrases")}Phrases japonaises</summary><p class="note">Toucher une phrase pour l'afficher en grand, à montrer.</p>{phrases}</details>
 <details class="sub tool"><summary>{shi("nums")}Numéros utiles</summary><ul class="nums">{numbers}</ul></details>
 <details class="sub tool"><summary>{shi("konbini")}Konbini et distributeurs 7-Eleven</summary><p class="note">Les distributeurs 7-Eleven acceptent les cartes européennes ; recherche Google Maps autour de chaque hôtel.</p><div class="links wrap">{konbini}</div></details>
 <details class="sub tool"><summary>{shi("pack")}Valise, avant de partir</summary>{pack}</details>
@@ -736,7 +739,8 @@ const rate=$('#cvRate'), cvY=$('#cvY'), cvE=$('#cvE');
 if(rate){ rate.value=LS.get('jp7.rate',175); const quick=()=>{ const r=parseFloat(rate.value)||175; $('#cvQuick').innerHTML=[500,1000,2000,3000,5000,10000,20000].map(y=>'<span>'+y.toLocaleString('fr-FR')+' ¥ = '+(y/r).toLocaleString('fr-FR',{maximumFractionDigits:y<2000?1:0})+' €</span>').join(''); }; quick();
  rate.addEventListener('input',()=>{ LS.set('jp7.rate',parseFloat(rate.value)||175); quick(); }); cvY.addEventListener('input',()=>{ const r=parseFloat(rate.value)||175; cvE.value=cvY.value?(cvY.value/r).toFixed(1):''; }); cvE.addEventListener('input',()=>{ const r=parseFloat(rate.value)||175; cvY.value=cvE.value?Math.round(cvE.value*r):''; }); }
 // phrases
-$$('.ph').forEach(b=>b.addEventListener('click',()=>{ $('.phjp').textContent=b.dataset.jp; $('.phro').textContent=b.dataset.ro; $('.phfr').textContent=b.dataset.fr; $('#phrase').classList.remove('hidden'); }));
+const phBtn=$('#phBtn'); if(phBtn) phBtn.addEventListener('click',()=>window.__goTo('tools','t-phrases',true));
+$$('.ph').forEach(b=>b.addEventListener('click',()=>{ $('.phjp').textContent=b.dataset.jp; $('.phro').textContent=b.dataset.ro; $('.phpp').textContent=b.dataset.pp?'« '+b.dataset.pp+' »':''; $('.phfr').textContent=b.dataset.fr; $('#phrase').classList.remove('hidden'); }));
 const phc=$('#phClose'); if(phc) phc.addEventListener('click',()=>$('#phrase').classList.add('hidden'));
 // papiers (champs)
 const papers=LS.get('jp7.papers',{});
@@ -841,7 +845,7 @@ def build():
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#fafaf9"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Japon"><link rel="apple-touch-icon" href="{{ICON180}}"><link rel="icon" href="{{ICON192}}"><link rel="manifest" href="{{MANIFEST}}">
 <script>(function(){{try{{if(JSON.parse(localStorage.getItem('jp7.big')||'false'))document.documentElement.classList.add('big')}}catch(e){{}}}})()</script>
 <title>Japon en hiver · {'guide Allibert' if MODE == 'allibert' else 'carnet v7'}</title><style>{css}</style></head><body>{wx_symbols()}
-<header class="top"><span class="kj">冬</span><div class="brand"><b>Japon en hiver</b><small>26 déc. → 11 janv. 2027</small></div><div class="jst" id="jst"><b>--:--</b><span>heure du Japon</span></div><button id="dnBtn" aria-label="Les jours du voyage">{ico("days")}</button><button id="cvBtn" aria-label="Convertisseur yens euros">{ico("yen")}</button><button id="refreshBtn" aria-label="Recharger la dernière version">{ico("refresh")}</button><button id="searchBtn" aria-label="Rechercher">{ico("search")}</button></header>
+<header class="top"><span class="kj">冬</span><div class="brand"><b>Japon en hiver</b><small>26 déc. → 11 janv. 2027</small></div><div class="jst" id="jst"><b>--:--</b><span>heure du Japon</span></div><button id="dnBtn" aria-label="Les jours du voyage">{ico("days")}</button>{'<button id="phBtn" aria-label="Phrases japonaises">' + ico("translate") + '</button>' if MODE == 'allibert' else ''}<button id="cvBtn" aria-label="Convertisseur yens euros">{ico("yen")}</button><button id="refreshBtn" aria-label="Recharger la dernière version">{ico("refresh")}</button><button id="searchBtn" aria-label="Rechercher">{ico("search")}</button></header>
 <div class="search hidden" id="search"><div class="row"><input id="q" type="search" placeholder="Rechercher dans le carnet…" autocomplete="off"><button id="closeSearch" aria-label="Fermer">{ico("close")}</button></div></div>
 <div id="results" class="hidden"></div>
 <div class="app"><main>
@@ -854,7 +858,7 @@ def build():
 </main>
 <nav class="tabs"><button data-v="voyage" class="on"><span class="tk">旅</span><span class="tlab">Voyage</span></button>{'<button data-v="guide"><span class="tk">処</span><span class="tlab">Adresses</span></button>' if MODE == 'allibert' else '<button data-v="sleep"><span class="tk">宿</span><span class="tlab">Dormir</span></button>'}<button data-v="todo"><span class="tk">済</span><span class="tlab">À faire</span></button>{'<button data-v="tools"><span class="tk">具</span><span class="tlab">Outils</span></button>' if MODE == 'allibert' else ''}<button data-v="info"><span class="tk">案</span><span class="tlab">Infos</span></button>{'' if MODE == 'allibert' else '<button data-v="maps"><span class="tk">図</span><span class="tlab">Cartes</span></button>'}</nav>
 <aside id="lnav"><div class="lbrand"><span class="kj">冬</span><b>Japon en hiver</b></div><div class="lnavtabs"></div><div class="lnavdays"></div></aside><aside id="rside"></aside></div>
-<div id="phrase" class="hidden"><button id="phClose" aria-label="Fermer">{ico("close")}</button><div class="phjp"></div><div class="phro"></div><div class="phfr"></div></div>
+<div id="phrase" class="hidden"><button id="phClose" aria-label="Fermer">{ico("close")}</button><div class="phjp"></div><div class="phro"></div><div class="phpp"></div><div class="phfr"></div></div>
 <div id="cv" class="hidden"><div class="cvbg" id="cvBg"></div><div class="cvsheet" role="dialog" aria-label="Convertisseur"><div class="cvhead"><b>Yens en euros</b><button id="cvClose" aria-label="Fermer">{ico("close")}</button></div>
 <div class="cvrate" id="cvRateLine">Taux : 1 € = 175 yens</div>
 <div class="cvquick" id="cvQuickBtns"></div>
