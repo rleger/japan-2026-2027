@@ -2,35 +2,45 @@
 """Pictogrammes météo du programme. Valeurs de départ, visibles hors ligne ; le guide les remplace par la prévision
 Open-Meteo dès qu'il y a du réseau.
 
-Source : Open-Meteo, prévision à 16 jours relevée le 26 décembre 2026 vers 10 h (heure de Paris)."""
+Source : Open-Meteo, relevé chaque matin du voyage par meteo.py."""
+
+# date du dernier relevé
+RELEVE = "30 décembre 2026"
 
 # date -> (pictogramme, min °C, max °C, "prev" ou "norm")
 WX = {
     "2026-12-27": ("partly", 0, 8, "prev"),
     "2026-12-28": ("sun", 0, 10, "prev"),
     "2026-12-29": ("partly", 2, 11, "prev"),
-    "2026-12-30": ("snow", -4, 2, "prev"),
-    "2026-12-31": ("rain", -8, 6, "prev"),
-    "2027-01-01": ("snow", -4, 8, "prev"),
-    "2027-01-02": ("partly", 0, 7, "prev"),
-    "2027-01-03": ("partly", 0, 5, "prev"),
-    "2027-01-04": ("partly", -1, 9, "prev"),
-    "2027-01-05": ("cloud", 3, 13, "prev"),
-    "2027-01-06": ("cloud", -4, -1, "prev"),
-    "2027-01-07": ("cloud", -2, 8, "prev"),
-    "2027-01-08": ("cloud", -1, 10, "prev"),
-    "2027-01-09": ("cloud", -1, 7, "prev"),
-    "2027-01-10": ("cloud", 0, 9, "prev"),
+    "2026-12-30": ("partly", -3, 4, "prev"),
+    "2026-12-31": ("rain", -5, 7, "prev"),
+    "2027-01-01": ("snow", -4, 7, "prev"),
+    "2027-01-02": ("partly", 2, 8, "prev"),
+    "2027-01-03": ("partly", 1, 6, "prev"),
+    "2027-01-04": ("partly", -1, 8, "prev"),
+    "2027-01-05": ("cloud", 3, 10, "prev"),
+    "2027-01-06": ("cloud", -7, -1, "prev"),
+    "2027-01-07": ("rain", -3, 6, "prev"),
+    "2027-01-08": ("partly", -3, 6, "prev"),
+    "2027-01-09": ("cloud", -2, 9, "prev"),
+    "2027-01-10": ("cloud", 0, 8, "prev"),
 }
 # endroits plus froids que le reste du voyage : date -> (niveau, mention)
 COLD = {
-    "2026-12-30": (1, "Froid : -4 °C la nuit, un peu de neige"),
-    "2026-12-31": (2, "Grand froid : verglas, -8 °C la nuit"),
-    "2027-01-01": (2, "Grand froid : neige épaisse au sol"),
+    "2026-12-30": (1, "Froid : -3 °C la nuit"),
+    "2026-12-31": (2, "Gel le matin, -5 °C ; pluie en soirée"),
+    "2027-01-01": (2, "Pluie le matin, forte neige l'après-midi"),
     "2027-01-02": (2, "Neige à Takayama : vérifier le train"),
     "2027-01-04": (1, "Sentier gelé par endroits"),
-    "2027-01-06": (2, "Kōya-san : gel toute la journée"),
-    "2027-01-08": (1, "Plus froid à Kurama"),
+    "2027-01-06": (2, "Kōya-san : gel toute la journée, -7 °C le matin"),
+    "2027-01-08": (1, "Gel à Kurama : -7 °C le matin"),
+}
+# consignes liées à la prévision, en tête de « Pratique » : (chapitre, jour) -> texte
+NOTES = {
+    ("alpes", "31"): "Temps sec et clair en journée, puis pluie à partir de 18 h environ, plus forte autour de minuit : prendre un parapluie pour le réveillon. Sol gelé possible le matin.",
+    ("alpes", "1<sup>er</sup>"): "<b>Pluie ou neige mouillée le matin, puis forte neige dès 13 h environ</b> : 10 à 15 cm attendus dans la journée, sur 40 à 60 cm déjà au sol, avec des rafales à 70 km/h. Veste et chaussures imperméables, être en avance au car du retour de 14 h, et vérifier le matin auprès de Nohi Bus que les cars circulent.",
+    ("alpes", "2"): "<b>Neige à Takayama dans la nuit du 1er au 2 et le matin du 2</b>, environ 5 cm en ville, davantage en montagne. La veille au soir, demander à la gare ou à l'hôtel si le Hida 6 circule ; s'il est supprimé, appeler Takada Travel avant de quitter l'hôtel.",
+    ("koya", "6"): "Kōya-san le 6 : temps sec, mais gel toute la journée (-7 à -1 °C).",
 }
 LABEL = dict(sun="ciel clair", partly="soleil et nuages", cloud="nuageux", fog="brouillard", rain="pluie", snow="neige", storm="orage")
 _C = '<path class="wc" d="M7 19a4.2 4.2 0 0 1-.5-8.4 5.6 5.6 0 0 1 10.8-1.2A4.8 4.8 0 0 1 17 19z"/>'
