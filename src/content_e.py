@@ -290,9 +290,16 @@ PHRASES = [
         ("On vous demande : combien de personnes ?", "何名様ですか", "Nan-mei-sama desu ka?", ""),
         ("Deux personnes, sans réservation", "予約なしで、二人です", "Yoyaku nashi de, futari desu", ""),
         ("Nous avons une réservation au nom de Léger", "レジェで予約しています", "Rejē de yoyaku shite imasu", ""),
+        ("Nous avons réservé pour deux, à 20 h", "八時に、二人で予約しています", "Hachi-ji ni, futari de yoyaku shite imasu", "ha-tchi-dji ni, fou-ta-ri dé yo-ya-kou shi-té i-mass"),
         ("Deux comme ceci, s'il vous plaît", "これを二つください", "Kore o futatsu kudasai", "ko-ré o fou-ta-tsou kou-da-saille"),
         ("Une recommandation du chef, s'il vous plaît", "おすすめをお願いします", "Osusume o onegai shimasu", ""),
         ("Pas d'allergie, nous mangeons de tout", "アレルギーはありません。何でも食べます", "Arerugī wa arimasen, nandemo tabemasu", ""),
+    ]),
+    ("Réserver par téléphone, pour ce soir", [
+        ("Peut-on réserver pour deux ce soir ?", "今夜、二人で予約できますか", "Kon'ya, futari de yoyaku dekimasu ka?", "konn-ya, fou-ta-ri dé yo-ya-kou dé-ki-mass ka"),
+        ("Ce soir à 19 h, pour deux ?", "今夜七時に、二人で予約できますか", "Kon'ya shichi-ji ni, futari de yoyaku dekimasu ka?", "konn-ya shi-tchi-dji ni, fou-ta-ri dé yo-ya-kou dé-ki-mass ka"),
+        ("Ce soir à 19 h 30, pour deux ?", "今夜七時半に、二人で予約できますか", "Kon'ya shichi-ji han ni, futari de yoyaku dekimasu ka?", "konn-ya shi-tchi-dji hann ni, fou-ta-ri dé yo-ya-kou dé-ki-mass ka"),
+        ("Changer l'heure : 18 h, 19 h, 20 h, 21 h (+ han : et demie)", "六時、七時、八時、九時（半）", "roku-ji, shichi-ji, hachi-ji, ku-ji (han)", "ro-kou-dji, shi-tchi-dji, ha-tchi-dji, kou-dji (hann)"),
     ]),
     ("Payer", [
         ("L'addition, s'il vous plaît", "お会計お願いします", "Okaikei onegai shimasu", "o-kaï-ké o-né-gaï-shi-mass"),
