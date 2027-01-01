@@ -420,4 +420,7 @@ details:not(.sub):not(.day)>summary{min-height:40px;display:flex;align-items:cen
 .cold{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:var(--r-md);font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:500;color:var(--f-bath);background:var(--f-bath-soft)} .cold .i{width:12px;height:12px;flex:none}
 .cold.c2{color:#fff;background:var(--f-bath)}
 .stay .cold{margin-top:var(--s1)} .schips button{display:inline-flex;align-items:center;gap:4px} .schips .wxp svg{width:20px;height:20px}
+.cold.crowd{color:#7a3b12;background:#f8e6d6} .c-crowd .crowdh{display:flex;align-items:center;gap:var(--s2);font-weight:600;font-size:var(--fs-sm);margin-bottom:var(--s2)} .c-crowd .crowdh .i{width:18px;height:18px}
+.c-crowd ul{list-style:none;margin:0;padding:0} .c-crowd li{margin:0 0 var(--s3)} .c-crowd li:last-child{margin:0} .c-crowd .cl{display:table;padding:1px 7px;border-radius:var(--r-md);font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:500;margin-bottom:2px}
+.cl.decor{color:#7a3b12;background:#f8e6d6} .cl.vivant{color:var(--ink2);background:var(--surface-2)} .cl.calme{color:#2c5a33;background:#e2efe0}
 .cold .fl path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
