@@ -2,10 +2,10 @@
 """Pictogrammes météo du programme. Valeurs de départ, visibles hors ligne ; le guide les remplace par la prévision
 Open-Meteo dès qu'il y a du réseau.
 
-Source : Open-Meteo, relevé chaque matin du voyage par meteo.py."""
+Source : Open-Meteo, relevé chaque matin du voyage par meteo.py ; MET Norway (meteo_secours.py) quand Open-Meteo est au quota."""
 
 # date du dernier relevé
-RELEVE = "1er janvier 2027"
+RELEVE = "2 janvier 2027"
 
 # date -> (pictogramme, min °C, max °C, "prev" ou "norm")
 WX = {
@@ -15,15 +15,15 @@ WX = {
     "2026-12-30": ("partly", -3, 4, "prev"),
     "2026-12-31": ("rain", -3, 5, "prev"),
     "2027-01-01": ("snow", -5, 4, "prev"),
-    "2027-01-02": ("partly", 2, 7, "prev"),
-    "2027-01-03": ("rain", 1, 7, "prev"),
-    "2027-01-04": ("partly", 0, 10, "prev"),
-    "2027-01-05": ("partly", 2, 9, "prev"),
-    "2027-01-06": ("snow", -6, 0, "prev"),
-    "2027-01-07": ("snow", -1, 6, "prev"),
-    "2027-01-08": ("snow", -2, 6, "prev"),
-    "2027-01-09": ("partly", -3, 8, "prev"),
-    "2027-01-10": ("sun", -1, 10, "prev"),
+    "2027-01-02": ("sun", 2, 7, "prev"),
+    "2027-01-03": ("partly", 0, 5, "prev"),
+    "2027-01-04": ("partly", 0, 8, "prev"),
+    "2027-01-05": ("partly", 4, 9, "prev"),
+    "2027-01-06": ("partly", -4, 1, "prev"),
+    "2027-01-07": ("snow", -3, 5, "prev"),
+    "2027-01-08": ("partly", -2, 5, "prev"),
+    "2027-01-09": ("sun", -3, 8, "prev"),
+    "2027-01-10": ("sun", 1, 10, "prev"),
 }
 # endroits plus froids que le reste du voyage : date -> (niveau, mention)
 COLD = {
@@ -32,14 +32,13 @@ COLD = {
     "2027-01-01": (2, "Pluie le matin, forte neige dès midi"),
     "2027-01-02": (2, "Forte neige à Takayama : vérifier le train"),
     "2027-01-04": (1, "Sentier gelé par endroits"),
-    "2027-01-06": (2, "Kōya-san : gel toute la journée, -6 °C le matin"),
-    "2027-01-08": (1, "Gel et neige possible à Kurama"),
+    "2027-01-06": (2, "Kōya-san : autour de 0 °C en journée, -4 °C le matin"),
+    "2027-01-08": (1, "Gel à Kurama, -3 °C le matin"),
 }
 # consignes liées à la prévision, en tête de « Pratique » : (chapitre, jour) -> texte
 NOTES = {
-    ("alpes", "1<sup>er</sup>"): "<b>Pluie ou neige mouillée le matin, puis forte neige à partir de midi</b> : 15 à 20 cm attendus dans la journée, sur 40 à 55 cm déjà au sol, avec des rafales à 70 ou 80 km/h. Veste et chaussures imperméables, et confirmer le car du retour de 14 h au guichet Nohi Bus avant de partir.",
-    ("alpes", "2"): "<b>Forte neige annoncée autour de Takayama jusqu'au 3</b> : 5 à 20 cm en ville selon les sources, jusqu'à 70 cm par jour en montagne. La veille au soir, demander à la gare ou à l'hôtel si le Hida 6 circule ; s'il est supprimé, appeler Takada Travel avant de quitter l'hôtel.",
-    ("koya", "6"): "Kōya-san le 6 : gel toute la journée (-6 à 0 °C), quelques flocons possibles.",
+    ("alpes", "2"): "<b>Hida 6 à vérifier avant de quitter l'hôtel</b> : JR Central prévient de retards, d'annulations ou d'arrêts possibles sur la ligne de Takayama jusqu'au 3, à cause de la neige. En cas d'annulation : guichet JR pour le prochain Hida, puis Takada Travel dès 9 h ; avant 9 h, WhatsApp d'urgence +81 80 3866 4265.",
+    ("koya", "6"): "Kōya-san le 6 : temps sec, -4 °C le matin et autour de 0 °C en journée ; verglas possible à l'ombre.",
 }
 LABEL = dict(sun="ciel clair", partly="soleil et nuages", cloud="nuageux", fog="brouillard", rain="pluie", snow="neige", storm="orage")
 _C = '<path class="wc" d="M7 19a4.2 4.2 0 0 1-.5-8.4 5.6 5.6 0 0 1 10.8-1.2A4.8 4.8 0 0 1 17 19z"/>'
