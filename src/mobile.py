@@ -6,6 +6,7 @@ from PIL import Image
 import content_a as A, content_b as B, content_c as C, content_d as D, content_e as E
 import daymaps as DM
 import content_meteo as MT
+import content_affluence as AF
 try:
     import content_guide as G
 except ImportError:
@@ -185,8 +186,17 @@ def wx_cold(k):
     lv, txt = MT.COLD[k]
     return f'<span class="cold c{lv}"><svg class="i fl" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17"/></svg>{esc(txt)}</span>'
 
+def crowd_chip(k):
+    txt = AF.CROWD.get(k, ("",))[0] if MODE == 'allibert' else ""
+    return f'<span class="cold crowd">{ico("people")}{esc(txt)}</span>' if txt else ""
+
+def render_crowd(k):
+    if MODE != 'allibert' or k not in AF.CROWD: return ""
+    rows = "".join(f'<li><span class="cl {lv}">{AF.LABEL[lv]}</span><b>{esc(where)}</b> : {esc(txt)}</li>' for lv, where, txt in AF.CROWD[k][1])
+    return f'<div class="callout c-crowd"><div class="crowdh">{ico("people")}Affluence</div><ul>{rows}</ul><p class="note">Estimation, sauf pour Ise, Nachi et Okunoin.</p></div>'
+
 def wx_row(k):
-    row = wx_pic(k) + wx_cold(k)
+    row = wx_pic(k) + wx_cold(k) + crowd_chip(k)
     return f'<div class="wxl">{row}</div>' if row else ""
 
 def alb_tag(): return f'<span class="albtag">{ico("mountain")}{ALB}</span>'
@@ -270,7 +280,7 @@ def render_day(ch, d):
         dmap = f'<div class="dmapw"><div class="dmap" style="{dsty}">{dsvg}</div><p class="dmcap">{badge}{esc(DM.DAYS[k]["label"])}<a href="#" class="dmall" data-ov="1">Vue d\'ensemble</a></p></div>'
     return f'''<details class="day" id="d-{k}" data-date="{k}" data-s="day">
 <summary><div class="dnum">{d["num"]}</div><div class="dtt"><div class="dow">{esc(d["dow"])}</div><div class="ttl">{esc(d["title"])}{stars}</div><div class="heads">{head}</div>{wx_row(k)}</div>{ico("chev","chev")}</summary>
-<div class="dbody">{dmap}{photos}{secs}{render_alb_day(k)}{side}{render_dj_day(k)}{traj}{coince}{opts}{render_weather(k)}{render_night(k)}{render_day_addresses(date.fromisoformat(k))}</div></details>'''
+<div class="dbody">{dmap}{photos}{render_crowd(k)}{secs}{render_alb_day(k)}{side}{render_dj_day(k)}{traj}{coince}{opts}{render_weather(k)}{render_night(k)}{render_day_addresses(date.fromisoformat(k))}</div></details>'''
 
 def render_strip(st):
     nodes, segs = st['nodes'], st['segs']

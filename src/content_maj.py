@@ -123,6 +123,10 @@ FIXES = [
      "<b>Par la vallée, plus belle mais plus risquée</b> : la 168 par Hongū et les gorges de Totsukawa jusqu'à Gojō, 3 h 40 en tout ; elle passe un col à 800 m, fermé pour verglas le 9 février 2026. "
      "Dans les deux cas, la route 480 monte à Kōya-san, 800 m plus haut : elle peut être verglacée. Ne pas prendre la 371 par Ryūjin en hiver."),
     ("départ vers Kōya par la 168 le 6", "départ vers Kōya le 6 par la côte, ou par la 168 si elle est ouverte et sèche"),
+    ("le grand sanctuaire d'Ise avant la foule", "le grand sanctuaire d'Ise à l'aube, quand il est le moins fréquenté"),
+    ("La capitale impériale, juste après la foule du Nouvel An", "La capitale impériale, après les fêtes du Nouvel An"),
+    ("juste après la cohue du Nouvel An. Le 7", "après les fêtes ; les grands sites restent très touristiques, c'est indiqué chaque jour. Le 7"),
+    ("la rue marchande d'époque Edo qui mène au sanctuaire intérieur, en fin d'après-midi quand la foule du Nouvel An décroît", "une rue marchande reconstituée dans le style d'Edo, très touristique et encore bondée en fin d'après-midi pendant les fêtes"),
     ("guide version 7.2", f"guide version 7.3, mise à jour du {MT.RELEVE}"),
 ]
 
