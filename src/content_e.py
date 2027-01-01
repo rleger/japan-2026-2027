@@ -290,7 +290,7 @@ PHRASES = [
         ("On vous demande : combien de personnes ?", "何名様ですか", "Nan-mei-sama desu ka?", ""),
         ("Deux personnes, sans réservation", "予約なしで、二人です", "Yoyaku nashi de, futari desu", ""),
         ("Nous avons une réservation au nom de Léger", "レジェで予約しています", "Rejē de yoyaku shite imasu", ""),
-        ("Nous avons réservé pour deux, à 20 h", "八時に、二人で予約しています", "Hachi-ji ni, futari de yoyaku shite imasu", "ha-tchi-dji ni, fou-ta-ri dé yo-ya-kou shi-té i-mass"),
+        ("Nous avons une réservation pour deux, à 8 h", "八時に、二人で予約しています", "Hachi-ji ni, futari de yoyaku shite imasu", "ha-tchi-dji ni, fou-ta-ri dé yo-ya-kou shi-té i-mass"),
         ("Deux comme ceci, s'il vous plaît", "これを二つください", "Kore o futatsu kudasai", "ko-ré o fou-ta-tsou kou-da-saille"),
         ("Une recommandation du chef, s'il vous plaît", "おすすめをお願いします", "Osusume o onegai shimasu", ""),
         ("Pas d'allergie, nous mangeons de tout", "アレルギーはありません。何でも食べます", "Arerugī wa arimasen, nandemo tabemasu", ""),
