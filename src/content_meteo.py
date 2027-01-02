@@ -30,14 +30,12 @@ COLD = {
     "2026-12-30": (1, "Froid : -3 °C la nuit"),
     "2026-12-31": (2, "Gel le matin, -3 °C ; pluie dès 15 h environ"),
     "2027-01-01": (2, "Pluie le matin, forte neige dès midi"),
-    "2027-01-02": (2, "Forte neige à Takayama : vérifier le train"),
     "2027-01-04": (1, "Sentier gelé par endroits"),
     "2027-01-06": (2, "Kōya-san : autour de 0 °C en journée, -4 °C le matin"),
     "2027-01-08": (1, "Gel à Kurama, -3 °C le matin"),
 }
 # consignes liées à la prévision, en tête de « Pratique » : (chapitre, jour) -> texte
 NOTES = {
-    ("alpes", "2"): "<b>Hida 6 à vérifier avant de quitter l'hôtel</b> : JR Central prévient de retards, d'annulations ou d'arrêts possibles sur la ligne de Takayama jusqu'au 3, à cause de la neige. En cas d'annulation : guichet JR pour le prochain Hida, puis Takada Travel dès 9 h ; avant 9 h, WhatsApp d'urgence +81 80 3866 4265.",
     ("koya", "6"): "Kōya-san le 6 : temps sec, -4 °C le matin et autour de 0 °C en journée ; verglas possible à l'ombre.",
 }
 LABEL = dict(sun="ciel clair", partly="soleil et nuages", cloud="nuageux", fog="brouillard", rain="pluie", snow="neige", storm="orage")
