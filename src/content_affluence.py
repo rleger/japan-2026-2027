@@ -43,7 +43,7 @@ CROWD = {
         ("decor", "Marché de Nishiki", "devenu une rue de brochettes pour visiteurs. Teramachi et les rues autour suffisent pour les achats."),
     ]),
     "2027-01-10": ("", [
-        ("vivant", "Meiji-jingū et Omotesandō", "du monde un dimanche, surtout des Tokyoïtes encore en visite de Nouvel An."),
-        ("calme", "Kiyosumi-Shirakawa", "quartier habité, à préférer à Kagurazaka si l'on veut du calme."),
+        ("vivant", "Shinjuku et Kagurazaka", "du monde un dimanche de long week-end, surtout des Tokyoïtes."),
+        ("calme", "Kiyosumi-Shirakawa", "quartier habité, jardin et torréfacteurs."),
     ]),
 }

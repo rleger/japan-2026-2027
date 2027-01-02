@@ -881,6 +881,8 @@ def build():
 <script>{JS}</script></body></html>'''
     if MODE == 'allibert':
         for x, y in E.TEXT_FIXES + AL.TEXT_FIXES: doc = doc.replace(x, y)
+        import content_verif
+        doc = content_verif.apply_doc(doc)
     doc = euros(doc).replace('{ICON180}', i180).replace('{ICON192}', i192).replace('{MANIFEST}', manifest_uri)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(doc)
