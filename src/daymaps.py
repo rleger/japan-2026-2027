@@ -90,7 +90,7 @@ DAYS = {
     "2026-12-30": dict(legs=[("tokyo", None), ("matsumoto", "train")], night="matsumoto", label="Matinée à Tokyo, Azusa vers Matsumoto (2 h 40)"),
     "2026-12-31": dict(legs=[("matsumoto", None), ("takayama", "bus")], night="takayama", label="Car par le col d'Abō (2 h 30), réveillon à Takayama"),
     "2027-01-01": dict(legs=[("takayama", None), ("shirakawa", "bus"), ("takayama", "bus")], night="takayama", label="Aller et retour à Shirakawa-gō, 50 min de car chaque sens"),
-    "2027-01-02": dict(legs=[("takayama", None), ("nagoya", "train"), ("ise", "train")], night="ise", label="Hida jusqu'à Nagoya, Kintetsu jusqu'à Ise"),
+    "2027-01-02": dict(legs=[("takayama", None), ("nagoya", "train"), ("ise", "train")], night="ise", label="Hida 6 jusqu'à Nagoya, Rapid Mie 9 (JR) jusqu'à Ise"),
     "2027-01-03": dict(legs=[("ise", None), ("kawayu", "car")], night="kawayu", label="Naikū à l'aube, puis la voiture par la côte jusqu'à Kawayu Onsen"),
     "2027-01-04": dict(legs=[("kawayu", None)], night="kawayu", label="Kumano Kodo à pied autour de Hongū"),
     "2027-01-05": dict(legs=[("kawayu", None), ("nachi", "car"), ("katsuura", "car")], night="katsuura", label="Nachi et la cascade, puis la côte à Kii-Katsuura"),
